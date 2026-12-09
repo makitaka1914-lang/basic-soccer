@@ -249,27 +249,25 @@ function ctaBand(l1 = "START YOUR", l2 = "JOURNEY.", jp = "最初の一歩を、
 
 // 無料体験・お問い合わせフォーム（既存の Apps Script 受付をそのまま使用）
 function formHTML(type = "無料体験の申し込み") {
-  const opt = ["無料体験の申し込み", "お問い合わせ", "パートナーシップについて"];
-  const biz = type === "パートナーシップについて";
+  const opt = ["無料体験の申し込み", "お問い合わせ"];
   return `<form class="form" id="trialForm" novalidate>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="f"><label for="f-type">種別<em>必須</em></label>
       <select id="f-type" name="type" required>${opt.map(o => `<option${o === type ? " selected" : ""}>${o}</option>`).join("")}</select></div>
-    ${biz ? `<div class="f"><label for="f-company">会社・店舗名</label><input id="f-company" data-company autocomplete="organization"></div>` : ""}
     <div class="f2">
-      <div class="f"><label for="f-parent">${biz ? "ご担当者のお名前" : "保護者のお名前"}<em>必須</em></label><input id="f-parent" name="parent" required autocomplete="name"></div>
-      ${biz ? "" : `<div class="f"><label for="f-child">お子さまのお名前</label><input id="f-child" name="child"></div>`}
+      <div class="f"><label for="f-parent">保護者のお名前<em>必須</em></label><input id="f-parent" name="parent" required autocomplete="name"></div>
+      <div class="f"><label for="f-child">お子さまのお名前</label><input id="f-child" name="child"></div>
     </div>
-    ${biz ? "" : `<div class="f2">
+    <div class="f2">
       <div class="f"><label for="f-grade">学年</label>
         <select id="f-grade" name="grade"><option value="">選択してください</option>${["未就学", "小学1年", "小学2年", "小学3年", "小学4年", "小学5年", "小学6年"].map(g => `<option>${g}</option>`).join("")}</select></div>
       <div class="f"><label for="f-date">体験希望日（水曜日）</label><input id="f-date" name="date" type="date"></div>
-    </div>`}
+    </div>
     <div class="f2">
       <div class="f"><label for="f-tel">電話番号<em>必須</em></label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
       <div class="f"><label for="f-email">メールアドレス<em>必須</em></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
     </div>
-    <div class="f"><label for="f-msg">${biz ? "ご相談内容" : "ご質問・ご要望"}</label><textarea id="f-msg" name="message"></textarea></div>
+    <div class="f"><label for="f-msg">ご質問・ご要望</label><textarea id="f-msg" name="message"></textarea></div>
     <p class="f-note">ご入力いただいた個人情報は、お問い合わせへの対応にのみ使用します。<a href="contact.html#privacy">プライバシーポリシー</a></p>
     <button class="btn btn-wide" type="submit"><span>送信する</span>${ARROW}</button>
     <p class="form-msg" id="formMsg" role="status"></p>
@@ -284,8 +282,7 @@ function bindForm() {
     if (!CONFIG.GAS_URL) { msg.textContent = "現在フォームの準備中です。お手数ですがお電話でお問い合わせください。"; return; }
     b.disabled = true; b.querySelector("span").textContent = "送信中…";
     try {
-      const fd = new FormData(f), co = f.querySelector("[data-company]");
-      if (co && co.value.trim()) fd.set("message", `【会社・店舗名】${co.value.trim()}\n${fd.get("message") || ""}`);
+      const fd = new FormData(f);
       await fetch(CONFIG.GAS_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(fd) });
       f.reset(); msg.className = "form-msg ok"; msg.textContent = "送信しました。担当より折り返しご連絡します。";
     } catch (err) {
@@ -314,7 +311,7 @@ const NAV = [
 ];
 (function layout() {
   const page = location.pathname.split("/").pop() || "index.html";
-  const cur = { "coach.html": "coaches.html", "partner.html": "partners.html", "partnership.html": "partners.html" }[page] || page;
+  const cur = { "coach.html": "coaches.html", "partner.html": "partners.html" }[page] || page;
   const main = companies().find(p => p.tier === "MAIN");
   const navHTML = NAV.map(([h, en, jp]) => `<li><a href="${h}"${h === cur ? ' class="on" aria-current="page"' : ""}><span class="en">${en}</span><span class="jp">${jp}</span></a></li>`).join("");
 
@@ -346,10 +343,10 @@ const NAV = [
   const plist = PARTNERS.map(p => partnerLogo(p)).join("");
   document.body.insertAdjacentHTML("beforeend", `
   <footer class="gf">
-    ${PARTNERS.length && !["partners.html", "partner.html", "partnership.html"].includes(page) ? `<div class="gf-partners"><div class="wrap">
+    ${PARTNERS.length && !["partners.html", "partner.html"].includes(page) ? `<div class="gf-partners"><div class="wrap">
       <div class="gf-ph"><p class="en">OUR PARTNERS</p><p class="jp">BASICサッカースクールは、以下の企業・個人の皆さまに支えられています。</p></div>
       <div class="gf-logos">${plist}</div>
-      <div class="gf-plinks"><a class="tlink" href="partners.html">パートナー一覧 ${ARROW}</a><a class="tlink" href="partnership.html">パートナー募集 ${ARROW}</a></div>
+      <div class="gf-plinks"><a class="tlink" href="partners.html">パートナー一覧 ${ARROW}</a></div>
     </div></div>` : ""}
     <div class="gf-main">${PITCH}<div class="wrap">
       <div class="gf-top">
@@ -365,7 +362,6 @@ const NAV = [
         <div class="gf-map">
           <ul><li><a href="index.html">HOME</a></li>${NAV.map(([h, en, jp]) => `<li><a href="${h}">${en}<small>${jp}</small></a></li>`).join("")}</ul>
           <ul><li><a href="trial.html">FREE TRIAL<small>無料体験</small></a></li><li><a href="contact.html">CONTACT<small>お問い合わせ</small></a></li>
-            <li><a href="partnership.html">BECOME A PARTNER<small>パートナー募集</small></a></li>
             ${CONFIG.INSTAGRAM ? `<li><a href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">INSTAGRAM<small>公式インスタグラム</small></a></li>` : ""}</ul>
         </div>
         <div class="gf-cta">${btn("trial.html", "無料体験に申し込む", "btn-wide")}${btn("contact.html", "お問い合わせ", "btn-line btn-wide")}</div>

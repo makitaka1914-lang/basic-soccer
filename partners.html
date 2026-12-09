@@ -12,7 +12,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261209">
+<link rel="stylesheet" href="style.css?v=20261209b">
 </head>
 <body>
 <main id="main">
@@ -33,21 +33,11 @@
     <div class="mt-l" id="supporters"></div>
   </div>
 </section>
-<section class="sec dark pitch-draw" style="overflow:hidden">
-  <svg class="pitch" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="40" y="40" width="1120" height="680"/><line x1="600" y1="40" x2="600" y2="720"/><circle cx="600" cy="380" r="110"/><rect x="990" y="200" width="170" height="360"/><rect x="1100" y="290" width="60" height="180"/><path d="M990 310a90 90 0 0 0 0 140"/></g></svg>
-  <div class="wrap" style="position:relative">
-    <div id="hJoin"></div>
-    <p class="lead">子どもたちの未来を、地域とともに。BASICサッカースクールでは、一緒に子どもたちを応援してくださるパートナーを募集しています。</p>
-    <div class="btns" style="margin-top:36px" id="joinBtns"></div>
-  </div>
-</section>
 </main>
 
-<script src="common.js?v=20261209"></script>
+<script src="common.js?v=20261209b"></script>
 <script>
 $("#hList").outerHTML = head("OUR PARTNERS", "パートナー企業・店舗");
-$("#hJoin").outerHTML = head("BUILD THE FUTURE TOGETHER.", "パートナー募集");
-$("#joinBtns").innerHTML = btn("partnership.html", "パートナー募集について") + btn("contact.html?type=partner", "お問い合わせ", "btn-line");
 const list = companies(), tierOrder = TIERS.map(t => t.key);
 list.sort((a, b) => tierOrder.indexOf(a.tier || "") - tierOrder.indexOf(b.tier || ""));
 const inds = [...new Set(list.map(p => p.industry).filter(Boolean))], areas = [...new Set(list.map(p => p.area).filter(Boolean))];
