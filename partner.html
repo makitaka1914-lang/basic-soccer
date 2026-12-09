@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>パートナー紹介｜BASICサッカースクール</title>
+<meta name="description" content="BASICサッカースクールのパートナー企業紹介。">
+<meta property="og:title" content="パートナー紹介｜BASICサッカースクール">
+<meta property="og:description" content="BASICサッカースクールのパートナー企業紹介。">
+<meta property="og:image" content="https://basic-soccer.com/images/hero.jpg">
+<meta name="theme-color" content="#101112">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+<div id="view"></div>
+</main>
+
+<script src="common.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const p = companies().find(x => x.id === id) || companies()[0];
+const tier = TIERS.find(t => t.key === p.tier && p.tier);
+document.title = p.name + "｜PARTNERS｜BASICサッカースクール";
+let n = 0;
+const sec = (en, jp, body) => `<div class="pd-sec rv"><p class="lbl"><span class="n">${String(++n).padStart(2, "0")}</span><b>${en}</b><small>${jp}</small></p><div class="pd-body">${body}</div></div>`;
+const info = [["所在地", p.address], ["営業時間", p.hours], ["電話番号", p.tel ? `<a href="tel:${esc(p.tel)}">${esc(p.tel)}</a>` : ""], ["公式サイト", p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>` : ""]].filter(x => x[1]);
+const sns = p.sns || {}, links = p.links || {};
+const linkBtns = [
+  p.url && [p.url, "公式サイトを見る"], links.shop && [links.shop, "店舗情報を見る"], links.service && [links.service, "商品・サービスを見る"],
+  sns.instagram && [sns.instagram, "Instagramを見る"], sns.x && [sns.x, "Xを見る"], sns.facebook && [sns.facebook, "Facebookを見る"], links.recruit && [links.recruit, "採用情報を見る"]
+].filter(Boolean);
+$("#view").outerHTML = `
+<section class="pd-hero pitch-draw">${PITCH}
+  <div class="wrap">
+    <div>
+      <p class="crumb"><a href="index.html">HOME</a><span><a href="partners.html">PARTNERS</a></span><span>${esc(p.name)}</span></p>
+      <p class="hero-k" style="margin-bottom:18px">${tier ? tier.en : "PARTNER OF BASIC"}</p>
+      <h1>${esc(p.name)}</h1>
+      ${p.catch ? `<p class="catch">${esc(p.catch)}</p>` : ""}
+      <div class="tags">${tier ? `<span class="tag tier">${tier.en}｜${tier.jp}</span>` : ""}${p.industry ? `<span class="tag">${esc(p.industry)}</span>` : ""}${p.area ? `<span class="tag">${esc(p.area)}</span>` : ""}</div>
+    </div>
+    <div class="pd-logo">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : `<img src="${esc(p.logo)}" alt="${esc(p.name)}">`}</div>
+  </div>
+</section>
+<section class="sec" style="padding-top:clamp(56px,7vw,100px)"><div class="wrap">
+  <p class="quote rv" style="max-width:900px">${esc(p.name)}は、BASICサッカースクールのパートナーとして、子どもたちの活動を応援しています。</p>
+  <div class="mt-l">
+  ${p.about || has(p.business) ? sec("ABOUT COMPANY", "企業紹介", `${p.about ? `<p>${esc(p.about)}</p>` : ""}${has(p.business) ? `<ul class="career" style="margin-top:16px">${p.business.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}`) : ""}
+  ${p.message ? sec("MESSAGE", "BASICを応援する理由", `<p class="quote">${esc(p.message)}</p>`) : ""}
+  ${has(p.services) ? sec("PRODUCTS &amp; SERVICES", "商品・サービス", `<div class="vgrid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${p.services.map(s => `<div>${s.photo ? `<div class="ph" style="aspect-ratio:4/3">${img(s.photo, s.title)}</div>` : ""}<h3 style="font-size:17px;margin-top:12px">${esc(s.title)}</h3><p style="color:var(--mid);font-size:14px">${esc(s.text || "")}</p>${s.url ? `<a class="tlink" href="${esc(s.url)}" target="_blank" rel="noopener">詳しく見る ${ARROW}</a>` : ""}</div>`).join("")}</div>`) : ""}
+  ${has(p.benefits) ? sec("FAMILY BENEFITS", "スクール生・保護者向け優待", p.benefits.map(b => `<div class="benefit"><h3>${esc(b.title)}</h3><dl class="dl">${[["対象", b.target], ["利用条件", b.terms], ["有効期限", b.expires], ["利用方法", b.how], ["対象店舗", b.shop]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl></div>`).join("")) : ""}
+  ${info.length ? sec("COMPANY INFORMATION", "企業情報", `<dl class="dl">${info.map(x => `<div><dt>${x[0]}</dt><dd>${x[0] === "所在地" ? esc(x[1]) + ` <small><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[1])}" target="_blank" rel="noopener">地図を開く</a></small>` : x[1]}</dd></div>`).join("")}</dl>`) : ""}
+  <div id="stories"></div>
+  ${linkBtns.length ? sec("CONTACT &amp; LINKS", "リンク", `<div class="pd-links">${linkBtns.map(([u, t], k) => `<a class="btn ${k ? "btn-line dk" : "btn-dark"}" href="${esc(u)}" target="_blank" rel="noopener"><span>${t}</span>${ARROW}</a>`).join("")}</div>`) : ""}
+  </div>
+</div></section>
+<section class="sec off"><div class="wrap"><div class="sh-row"><div id="hOther"></div><a class="tlink" href="partners.html">パートナー一覧へ ${ARROW}</a></div>
+  <div class="plogos">${companies().filter(x => x !== p).map(x => partnerLogo(x)).join("")}</div></div></section>`;
+$("#hOther").outerHTML = head("OTHER PARTNERS", "そのほかのパートナー");
+loadData().then(d => {
+  const rel = (d.posts || []).filter(x => (x.title + x.body).includes(p.name));
+  if (rel.length) $("#stories").outerHTML = sec("RELATED STORIES", "関連ニュース", `<div class="posts" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${rel.slice(0, 3).map(x => postCard(x)).join("")}</div>`);
+  document.querySelectorAll(".pd-sec .n").forEach((el, k) => el.textContent = String(k + 1).padStart(2, "0"));
+  rescan();
+});
+rescan();
+</script>
+</body>
+</html>

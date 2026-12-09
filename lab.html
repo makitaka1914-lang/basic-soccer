@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BASIC FOOTBALL LAB｜ワンポイント動画｜BASICサッカースクール</title>
+<meta name="description" content="BASICサッカースクールのコーチによる、サッカー上達のためのワンポイント解説動画。">
+<meta property="og:title" content="BASIC FOOTBALL LAB｜ワンポイント動画｜BASICサッカースクール">
+<meta property="og:description" content="BASICサッカースクールのコーチによる、サッカー上達のためのワンポイント解説動画。">
+<meta property="og:image" content="https://basic-soccer.com/images/hero.jpg">
+<meta name="theme-color" content="#101112">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+
+<div id="view"><section class="phero"><div class="wrap"><p class="empty" style="color:#fff">読み込み中…</p></div></section></div>
+</main>
+
+<script src="common.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const HERO = `<section class="phero pitch-draw">${PITCH}<div class="slash"></div><div class="wrap">
+  <p class="crumb"><a href="index.html">HOME</a><span>FOOTBALL LAB</span></p>
+  <h1><span class="en">FOOTBALL LAB</span><span class="jp">もっと、サッカーが上手くなる。</span></h1>
+  <p class="lead">コーチが短い動画で技術のコツを解説。おうちでの自主練習にもどうぞ。</p></div></section>`;
+loadData().then(d => {
+  const vids = d.videos || [];
+  // ---- 動画詳細 ----
+  const v = id && vids.find(x => String(x.id) === id);
+  if (v) {
+    document.title = v.title + "｜FOOTBALL LAB｜BASICサッカースクール";
+    const e = embedOf(v.url), coach = STAFF.find(s => s.name === v.coach || s.id === v.coach);
+    const rel = vids.filter(x => x !== v && (!v.category || x.category === v.category)).concat(vids.filter(x => x !== v && v.category && x.category !== v.category)).slice(0, 3);
+    $("#view").innerHTML = `
+    <section class="phero" style="padding-bottom:40px"><div class="wrap">
+      <p class="crumb"><a href="index.html">HOME</a><span><a href="lab.html">FOOTBALL LAB</a></span><span>VIDEO</span></p>
+      <div class="meta">${v.category ? `<span class="cat" style="color:var(--teal)">${esc(v.category)}</span>` : ""}<time>${fmtDate(v.date)}</time></div>
+      <h1 style="font-size:clamp(26px,4vw,48px);font-weight:900;line-height:1.4;margin-top:12px">${esc(v.title)}</h1></div></section>
+    <section class="sec" style="padding-top:48px"><div class="wrap narrow">
+      ${e ? `<div class="player ${e.cls}"><iframe src="${e.src}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="${esc(v.title)}"></iframe></div>` : ""}
+      ${v.url ? `<p style="margin-top:14px;text-align:right"><a class="tlink" href="${esc(v.url)}" target="_blank" rel="noopener">${e ? e.type : "元の投稿"}で開く ${ARROW}</a></p>` : ""}
+      ${sponsorTag("lab") ? `<div style="margin-top:24px">${sponsorTag("lab")}</div>` : ""}
+      ${v.note ? `<div class="pd-sec"><p class="lbl">ABOUT<small>動画の内容</small></p><div class="pd-body" style="white-space:pre-wrap">${linkify(v.note)}</div></div>` : ""}
+      ${coach ? `<div class="pd-sec"><p class="lbl">COACH<small>担当コーチ</small></p><div class="pd-body"><a class="tlink" href="coach.html?id=${coach.id}">${esc(coach.name)}（${esc(coach.role)}）${ARROW}</a></div></div>` : ""}
+    </div></section>
+    ${rel.length ? `<section class="sec off"><div class="wrap"><div class="sh-row"><div id="hRel"></div><a class="tlink" href="lab.html">動画一覧へ ${ARROW}</a></div><div class="vgrid">${rel.map(x => videoCard(x, "rv")).join("")}</div></div></section>` : ""}
+    ${ctaBand()}`;
+    if ($("#hRel")) $("#hRel").outerHTML = head("RELATED", "関連動画");
+    rescan(); return;
+  }
+  // ---- 動画一覧 ----
+  if (!vids.length) {
+    $("#view").innerHTML = HERO + `<section class="sec"><div class="wrap narrow center"><p class="lead" style="margin:0 auto">動画は準備中です。最新の動画はInstagramでもご覧いただけます。</p>
+      ${CONFIG.INSTAGRAM ? `<div class="btns on-light" style="justify-content:center;margin-top:28px">${btn(esc(CONFIG.INSTAGRAM), "Instagramを見る", "btn-dark")}</div>` : ""}</div></section>`;
+    rescan(); return;
+  }
+  const cats = [...new Set(vids.map(x => x.category).filter(Boolean))];
+  $("#view").innerHTML = HERO + `
+    <section class="sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+      ${sponsorTag("lab") ? `<div style="margin-bottom:32px">${sponsorTag("lab")}</div>` : ""}
+      <p class="sh-k" style="margin-bottom:20px"><span style="color:var(--navy);font-weight:700">FEATURED</span><span class="sh-line"></span>注目の動画</p>
+      ${videoCard(vids[0], "feat rv")}
+      <div class="mt-l" id="all">
+        <div class="lab-tools">
+          <div class="chips" id="chips">${cats.length > 1 ? ["すべて", ...cats].map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("") : ""}</div>
+          <label class="search"><span class="hp">キーワード検索</span><input type="search" id="q" placeholder="キーワードで探す"></label>
+        </div>
+        <div class="vgrid" id="grid"></div>
+      </div></div></section>${ctaBand()}`;
+  let cat = new URLSearchParams(location.search).get("cat"); if (!cats.includes(cat)) cat = "すべて";
+  const show = () => {
+    const q = $("#q").value.trim().toLowerCase();
+    const list = vids.filter(x => (cat === "すべて" || x.category === cat) && (!q || (x.title + " " + (x.note || "") + " " + (x.category || "")).toLowerCase().includes(q)));
+    $("#grid").innerHTML = list.length ? list.map(x => videoCard(x)).join("") : '<p class="empty">該当する動画がありません</p>';
+    document.querySelectorAll("#chips button").forEach(b => b.classList.toggle("on", b.dataset.c === cat));
+  };
+  document.querySelectorAll("#chips button").forEach(b => b.onclick = () => { cat = b.dataset.c; show(); });
+  $("#q").addEventListener("input", show);
+  show(); rescan();
+});
+rescan();
+</script>
+</body>
+</html>

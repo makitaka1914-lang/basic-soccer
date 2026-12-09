@@ -14,12 +14,16 @@
 - 牧田さんの好み：「足すのではなく削る」。不要な機能は増やさない
 
 ## ファイル構成
-- index.html … ホーム（ヒーロー／バナー／News／About（スクールについて）／選ばれる理由／保護者の声／コーチ／動画／場所／料金／FAQ／写真／スポンサー／無料体験フォーム）
-- staff.html … スタッフ紹介（詳細）
-- videos.html … ワンポイント解説動画集（Instagramリール・YouTube埋め込み、カテゴリ絞り込み）
-- blog.html … ブログ・お知らせ一覧／`?id=` で記事ページ
-- style.css … 共通デザイン。冒頭の CSS 変数で配色
-- common.js … 設定（GAS_URL・TEL・INSTAGRAM）、STAFF、VOICES、FAQ、SPONSORS、SAMPLE、共通処理（ヘッダー・フッター・データ読み込み・埋め込み）
+2026-12 にブランドから全面リニューアル（コンセプト：BEYOND THE BASIC. / MORE THAN A FOOTBALL SCHOOL.）
+- index.html … トップ（ヒーロー／パートナー／QUICK INFORMATION／ニュース／PHILOSOPHY／BASIC METHOD／WHY BASIC／コーチ／保護者の声※／FOOTBALL LAB※／料金／パートナー／FAQ／CTA）※データがある時だけ表示
+- about.html（BASICについて）, school.html（スクール案内・料金・流れ・FAQ）, coaches.html + coach.html?id=（コーチ）
+- lab.html（ワンポイント動画一覧・?id= で詳細）, news.html（ニュース一覧・?id= で記事）※GASのデータ
+- partners.html（パートナー一覧・絞り込み）, partner.html?id=（企業ページ）, partnership.html（パートナー募集）
+- trial.html（無料体験＋フォーム）, contact.html（お問い合わせ＋プライバシーポリシー）
+- staff.html / videos.html / blog.html … 旧URL。新ページへ転送するだけ
+- style.css … デザインシステム。冒頭の CSS 変数（モノトーン＋エンブレム由来の紺 #062750・ミント #5ED2C9）
+- common.js … ★データはここ：CONFIG, SCHOOL, STAFF, VOICES, FAQ, PARTNERS（tier/industry/area 等。空欄は非表示）, TIERS, CONTENT_SPONSORS, METHOD, WHY, FLOW。共通処理（ヘッダー・全画面メニュー・スマホ下部ナビ・フッター・フォーム・アニメーション）
+- 方針：未確認の情報は空欄のまま＝サイトに出さない。スポンサー区分（tier）は契約が決まるまで空欄（勝手にランク付けしない）
 - CNAME … basic-soccer.com（まだ作っていない。DNS 切り替え時に追加する。先に置くと github.io での試験公開ができない）
 - images/ … 写真（logo.png, hero.jpg, hero.mp4, about.png, reason1-3.jpg, coach1-3.jpg, g1-4.jpg, sp*.png）
 - gas/Code.gs, gas/Admin.html, gas/appsscript.json … Apps Script（clasp で管理。.clasp.json がプロジェクトの紐づけ）

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CONTACT｜お問い合わせ｜BASICサッカースクール</title>
+<meta name="description" content="BASICサッカースクールへのお問い合わせ・プライバシーポリシー。">
+<meta property="og:title" content="CONTACT｜お問い合わせ｜BASICサッカースクール">
+<meta property="og:description" content="BASICサッカースクールへのお問い合わせ・プライバシーポリシー。">
+<meta property="og:image" content="https://basic-soccer.com/images/hero.jpg">
+<meta name="theme-color" content="#101112">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+<section class="phero pitch-draw"><svg class="pitch" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="40" y="40" width="1120" height="680"/><line x1="600" y1="40" x2="600" y2="720"/><circle cx="600" cy="380" r="110"/><rect x="990" y="200" width="170" height="360"/><rect x="1100" y="290" width="60" height="180"/><path d="M990 310a90 90 0 0 0 0 140"/></g></svg><div class="slash"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">HOME</a><span>CONTACT</span></p>
+    <h1><span class="en">CONTACT</span><span class="jp">お問い合わせ</span></h1>
+    <p class="lead">スクールについてのご質問、パートナーシップのご相談など、お気軽にお問い合わせください。</p>
+  </div>
+</section>
+
+<section class="sec" id="form">
+  <div class="wrap trial-grid">
+    <div class="trial-side"><div id="h1"></div><div id="telBox"></div>
+      <p style="margin-top:28px"><a class="tlink" href="trial.html">無料体験のご案内 <svg class="arw" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+      <p id="igBox"></p></div>
+    <div id="formBox"></div>
+  </div>
+</section>
+
+<section class="sec off" id="privacy">
+  <div class="wrap narrow policy">
+    <div id="h2"></div>
+    <p>BASICサッカースクール（以下「当スクール」）は、お預かりする個人情報を以下のとおり取り扱います。</p>
+    <h3>1. 取得する情報</h3>
+    <p>お問い合わせ・無料体験フォームでご入力いただいた、お名前、お子さまのお名前・学年、電話番号、メールアドレス、ご質問内容などの情報。</p>
+    <h3>2. 利用目的</h3>
+    <p>お問い合わせ・無料体験のお申し込みへの対応、およびご連絡のため。</p>
+    <h3>3. 第三者への提供</h3>
+    <p>法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。</p>
+    <h3>4. 管理</h3>
+    <p>お預かりした個人情報は、漏えい・紛失などが起きないよう適切に管理します。フォームの内容は、Google のサービス（Google スプレッドシート）で管理しています。</p>
+    <h3>5. 外部サービス</h3>
+    <p>当サイトでは、Google マップ、YouTube、Instagram の埋め込み表示、Google Fonts を利用しています。これらの表示の際、各サービスに閲覧情報が送信される場合があります。</p>
+    <h3>6. 開示・訂正・削除のご請求</h3>
+    <p>ご本人からのご請求があった場合は、本人確認のうえ対応します。下記までご連絡ください。</p>
+    <h3>7. お問い合わせ先</h3>
+    <p id="pcontact"></p>
+  </div>
+</section>
+</main>
+
+<script src="common.js"></script>
+<script>
+$("#h1").outerHTML = head("CONTACT", "お問い合わせ");
+$("#h2").outerHTML = head("PRIVACY POLICY", "プライバシーポリシー");
+$("#telBox").innerHTML = CONFIG.TEL ? `<a class="big-tel" href="tel:${esc(CONFIG.TEL)}"><small>お電話（代表：佐藤）</small>${esc(CONFIG.TEL)}</a>` : "";
+$("#igBox").innerHTML = CONFIG.INSTAGRAM ? `<a class="tlink" href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">公式Instagram ${ARROW}</a>` : "";
+$("#pcontact").innerHTML = `BASICサッカースクール　代表 ${esc(SCHOOL.rep)}<br>事務所：${esc(SCHOOL.office)}${CONFIG.TEL ? `<br>電話：${esc(CONFIG.TEL)}` : ""}`;
+const t = new URLSearchParams(location.search).get("type");
+$("#formBox").innerHTML = formHTML(t === "partner" ? "パートナーシップについて" : "お問い合わせ"); bindForm();
+if (location.hash === "#privacy") setTimeout(() => $("#privacy").scrollIntoView(), 50);
+rescan();
+</script>
+</body>
+</html>

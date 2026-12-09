@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COACHES｜コーチ紹介｜BASICサッカースクール</title>
+<meta name="description" content="BASICサッカースクールのコーチ紹介。全国大会出場経験のあるコーチ陣が指導します。">
+<meta property="og:title" content="COACHES｜コーチ紹介｜BASICサッカースクール">
+<meta property="og:description" content="BASICサッカースクールのコーチ紹介。全国大会出場経験のあるコーチ陣が指導します。">
+<meta property="og:image" content="https://basic-soccer.com/images/hero.jpg">
+<meta name="theme-color" content="#101112">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+<section class="phero pitch-draw"><div class="ph-bg"><img src="images/coach2.jpg" alt=""></div><svg class="pitch" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="40" y="40" width="1120" height="680"/><line x1="600" y1="40" x2="600" y2="720"/><circle cx="600" cy="380" r="110"/><rect x="990" y="200" width="170" height="360"/><rect x="1100" y="290" width="60" height="180"/><path d="M990 310a90 90 0 0 0 0 140"/></g></svg><div class="slash"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">HOME</a><span>COACHES</span></p>
+    <h1><span class="en">COACHES</span><span class="jp">コーチ紹介</span></h1>
+    <p class="lead">高校・大学の全国大会で活躍した選手や、JFLの元選手が在籍。選手として身につけてきた知見と技術を、子どもたちに伝えます。</p>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap"><div id="hList"></div><div class="clist" id="clist"></div></div></section>
+<div id="cta"></div>
+</main>
+
+<script src="common.js"></script>
+<script>
+$("#hList").outerHTML = head("COACHING STAFF", "コーチ一覧");
+$("#clist").innerHTML = STAFF.map((s, i) => `
+  <article class="crow rv">
+    <a class="ph" href="coach.html?id=${s.id}">${img(s.photo, s.name)}</a>
+    <div class="crow-tx">
+      <p class="crow-no">0${i + 1}</p>
+      <p class="role">${esc(s.roleEn)}｜${esc(s.role)}</p>
+      <h3><a href="coach.html?id=${s.id}">${esc(s.name)}</a></h3>${s.en ? `<p class="enn">${esc(s.en)}</p>` : ""}
+      ${has(s.career) ? `<p class="lbl">CAREER｜主な経歴</p><ul class="career">${s.career.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+      <div class="btns on-light" style="margin-top:28px">${btn("coach.html?id=" + s.id, "プロフィールを見る", "btn-dark")}</div>
+    </div>
+  </article>`).join("");
+document.querySelectorAll(".crow .ph img").forEach((im, i) => im.style.objectPosition = STAFF[i].pos || "50% 30%");
+$("#cta").outerHTML = ctaBand();
+rescan();
+</script>
+</body>
+</html>

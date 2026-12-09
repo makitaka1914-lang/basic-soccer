@@ -1,45 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>スタッフ紹介｜BASICサッカースクール</title>
-<meta name="description" content="BASICサッカースクールのコーチ・スタッフ紹介。">
-<link rel="icon" href="images/logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main>
-  <div class="page-hero"><div class="wrap">
-    <div class="sec-en">Staff</div>
-    <h1>スタッフ紹介</h1>
-    <p>子どもたちと一緒にサッカーを楽しむコーチたちです。</p>
-  </div></div>
-
-  <section><div class="wrap" id="staffList"></div></section>
-
-  <div class="cta-band"><div class="wrap">
-    <p>まずは無料体験で、コーチと一緒にボールを蹴ってみませんか？</p>
-    <a class="btn" href="index.html#trial">無料体験に申し込む</a>
-  </div></div>
-</main>
-
-<script src="common.js"></script>
-<script>
-document.getElementById("staffList").innerHTML = STAFF.map(s => `
-  <div class="staff" id="${esc(s.id)}">
-    <div class="ph">${img(s.photo, s.name)}</div>
-    <div>
-      <div class="role">${esc(s.role)}</div>
-      <h2>${esc(s.name)}</h2>
-      ${s.en ? `<div class="en-name">${esc(s.en)}</div>` : ""}${s.kana ? `<div class="kana">${esc(s.kana)}</div>` : ""}
-      ${s.message ? `<div class="msg">${esc(s.message)}</div>` : ""}
-      ${s.career && s.career.length ? `<h4>経歴</h4><ul>${s.career.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
-      ${s.license && s.license.length ? `<h4>資格</h4><div class="lic">${s.license.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
-    </div>
-  </div>`).join("");
-if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-</script>
-</body>
-</html>
+<html lang="ja"><head><meta charset="UTF-8"><title>コーチ紹介｜BASICサッカースクール</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="coaches.html">
+<script>location.replace("coaches.html" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=coaches.html"></head>
+<body><p><a href="coaches.html">コーチ紹介のページへ移動しました</a></p></body></html>

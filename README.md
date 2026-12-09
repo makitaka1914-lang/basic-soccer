@@ -4,10 +4,14 @@
 
 | ページ | ファイル | 内容 |
 |---|---|---|
-| ホーム | index.html | コンセプト・スタッフ（3名）・最新動画3本・場所・料金・最新記事5件・写真・スポンサー・無料体験フォーム |
-| スタッフ紹介 | staff.html | 写真・メッセージ・経歴・資格 |
-| ワンポイント動画 | videos.html | Instagramリール／YouTubeの動画集（カテゴリで絞り込み） |
-| ブログ・お知らせ | blog.html | 記事一覧（ブログ／お知らせで絞り込み）・記事ページ |
+| トップ | index.html | ブランドビジュアル・パートナー・基本情報・ニュース・理念・コーチ・動画・料金・FAQ |
+| BASICについて | about.html | スクール紹介・代表メッセージ・育成理念・METHOD・特徴 |
+| スクール案内 | school.html | 対象・場所・日時・料金・入会までの流れ・FAQ |
+| コーチ | coaches.html / coach.html?id= | 一覧・個別プロフィール |
+| FOOTBALL LAB | lab.html | ワンポイント動画（絞り込み・検索・詳細） |
+| ニュース | news.html | 記事一覧・記事ページ |
+| パートナー | partners.html / partner.html?id= / partnership.html | 一覧・企業ページ・パートナー募集 |
+| 無料体験・お問い合わせ | trial.html / contact.html | フォーム（Apps Script で受付）・プライバシーポリシー |
 
 ## ファイル構成
 
