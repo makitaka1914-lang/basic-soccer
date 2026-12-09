@@ -57,3 +57,10 @@
   - `node _tools/serve.js` → http://localhost:8000/ （PC）、http://localhost:8000/__mobile （375/390/414px を並べて表示）
   - 画面の自動確認は、iframe で幅を固定して撮る（Chrome ヘッドレスの --window-size だけだと狭い幅を正しく再現できない）
 - 文言は日本語。事実が不明な箇所は「（〜を入力）」のまま残す
+
+## クラウド（スマホ・iPad の Claude）から作業するとき
+- リポジトリ：https://github.com/makitaka1914-lang/basic-soccer （claude.ai/code のクラウドセッションで開く）
+- サイトの表示は GitHub Pages（main ブランチ）から。クラウドで作業ブランチに push した変更は、main に取り込む（PR をマージ）まで公開サイトに出ない
+- 確認はスマホで https://makitaka1914-lang.github.io/basic-soccer/ を開く（反映まで数分）
+- Apps Script（gas/）の反映はクラウドではできない（clasp のログイン情報は牧田さんの PC にだけある）。gas/ を直したら、PC で `clasp.cmd push` → `clasp.cmd update-deployment …` を実行する
+- 写真は、スマホから GitHub のリポジトリ画面（images/ → Add file → Upload files）で直接入れるのが早い
