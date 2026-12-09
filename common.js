@@ -149,13 +149,31 @@ function postCard(p) {
   </div></header>`);
   document.body.insertAdjacentHTML("beforeend", `
   <footer><div class="wrap">
-    <b>BASICサッカースクール</b>
+    <div class="flogo"><img src="images/logo.png" alt="" onerror="this.remove()">BASIC SOCCER SCHOOL</div>
     <div class="fnav">${items.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="index.html#trial">無料体験</a>
       ${CONFIG.INSTAGRAM ? `<a href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a>` : ""}</div>
     <p>代表　佐藤 玲那也<br>事務所　札幌市西区八軒5条東4丁目1
     ${CONFIG.TEL ? `<br>電話　<a style="color:#fff" href="tel:${esc(CONFIG.TEL)}">${esc(CONFIG.TEL)}</a>` : ""}</p>
     <small>© ${new Date().getFullYear()} BASIC SOCCER SCHOOL</small>
   </div></footer>`);
-  document.body.insertAdjacentHTML("beforeend", '<div class="fixed-cta"><a href="index.html#trial">無料体験に申し込む</a></div>');
+  document.body.insertAdjacentHTML("beforeend", `<div class="fixed-cta">
+    ${CONFIG.TEL ? `<a class="tel" href="tel:${esc(CONFIG.TEL)}" >電話</a>` : ""}
+    <a href="index.html#trial">無料体験に申し込む</a></div>`);
   document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => document.querySelector("nav").classList.remove("open")));
+
+  // フォームが見えている間はスマホ下部のボタンを隠す
+  const trial = document.getElementById("trial"), cta = document.querySelector(".fixed-cta");
+  if (trial && "IntersectionObserver" in window)
+    new IntersectionObserver(([e]) => cta.classList.toggle("hide", e.isIntersecting)).observe(trial);
+})();
+
+// スクロールでふわっと表示（.reveal をつけた要素。後から追加された要素にも対応）
+(function reveal() {
+  if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  const scan = () => document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+  scan(); setTimeout(scan, 0); setTimeout(scan, 1500);
 })();
