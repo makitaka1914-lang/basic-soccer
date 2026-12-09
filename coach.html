@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>コーチプロフィール｜BASICサッカースクール</title>
+<meta name="description" content="BASICサッカースクールのコーチプロフィール。">
+<meta property="og:title" content="コーチプロフィール｜BASICサッカースクール">
+<meta property="og:description" content="BASICサッカースクールのコーチプロフィール。">
+<meta property="og:image" content="https://basic-soccer.com/images/hero.jpg">
+<meta name="theme-color" content="#101112">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+
+<div id="detail"></div>
+</main>
+
+<script src="common.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const i = Math.max(0, STAFF.findIndex(s => s.id === id)), s = STAFF[i];
+document.title = s.name + "｜コーチ紹介｜BASICサッカースクール";
+const sec = (en, jp, body) => `<div class="pd-sec rv"><p class="lbl">${en}<small>${jp}</small></p><div class="pd-body">${body}</div></div>`;
+const list = a => `<ul class="career">${a.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
+$("#detail").outerHTML = `
+<section class="cd-hero">
+  <div class="ph">${img(s.photo, s.name)}</div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">HOME</a><span><a href="coaches.html">COACHES</a></span><span>${esc(s.name)}</span></p>
+    <p class="no">0${i + 1}</p>
+    <p class="role">${esc(s.roleEn)}｜${esc(s.role)}</p>
+    <h1>${esc(s.name)}</h1>${s.en ? `<p class="enn">${esc(s.en)}</p>` : ""}${s.kana ? `<p class="enn">${esc(s.kana)}</p>` : ""}
+  </div>
+</section>
+<section class="sec" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap narrow">
+  ${has(s.message) ? sec("MESSAGE", "子どもたちへのメッセージ", `<p class="quote">${esc(s.message)}</p>`) : ""}
+  ${has(s.career) ? sec("CAREER", "選手経歴", list(s.career)) : ""}
+  ${has(s.coaching) ? sec("COACHING CAREER", "指導経歴", list(s.coaching)) : ""}
+  ${has(s.license) ? sec("LICENSE", "保有資格", `<div class="chip-list">${s.license.map(l => `<span>${esc(l)}</span>`).join("")}</div>`) : ""}
+  ${has(s.philosophy) ? sec("PHILOSOPHY", "指導理念", `<p>${esc(s.philosophy)}</p>`) : ""}
+  ${has(s.specialty) ? sec("SPECIALTY", "得意な指導分野", `<div class="chip-list">${s.specialty.map(l => `<span>${esc(l)}</span>`).join("")}</div>`) : ""}
+  <div id="coachVideos"></div>
+</div></section>
+<section class="sec off"><div class="wrap"><div class="sh-row"><div id="hOther"></div><a class="tlink" href="coaches.html">コーチ一覧へ ${ARROW}</a></div>
+  <div class="roster">${STAFF.map((c, k) => k === i ? "" : `<a class="rcard rv" href="coach.html?id=${c.id}"><div class="ph"><img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy" style="object-position:${c.pos || "50% 30%"}"></div><span class="no">0${k + 1}</span><div class="tx"><p class="role">${esc(c.roleEn)}｜${esc(c.role)}</p><h3>${esc(c.name)}</h3><p class="go">PROFILE ${ARROW}</p></div></a>`).join("")}</div>
+</div></section>
+${ctaBand()}`;
+$("#hOther").outerHTML = head("OTHER COACHES", "そのほかのコーチ");
+$(".cd-hero .ph img") && ($(".cd-hero .ph img").style.objectPosition = s.pos || "50% 30%");
+loadData().then(d => {
+  const v = (d.videos || []).filter(x => x.coach === s.id || x.coach === s.name);
+  if (v.length) $("#coachVideos").innerHTML = sec("ONE POINT", "担当ワンポイント動画", `<div class="vgrid" style="grid-template-columns:1fr 1fr">${v.slice(0, 4).map(x => videoCard(x)).join("")}</div>`);
+  rescan();
+});
+rescan();
+</script>
+</body>
+</html>

@@ -1,93 +1,176 @@
 /* ================================================================
    BASICサッカースクール 共通設定・共通処理
-   ★ 内容を変えるときは「設定」「スタッフ」「スポンサー」だけ編集
+   ★ 内容を変えるときは「設定」〜「パートナー」のデータ部分だけ編集
+   ★ 空欄（"" や []）の項目はサイト上に表示されません。
+     事実が確認できたものだけ入力してください。
    ================================================================ */
 
 /* ---------- 設定 ---------- */
 const CONFIG = {
   // Apps Script（管理画面）をデプロイしたURL。空なら下の「見本データ」を表示
   GAS_URL: "https://script.google.com/macros/s/AKfycbwQGG8kIn990y5hIc6lFyWdqZAcRLKtd8D4QgFhlRefjw38bh1Zj6ZvrMXY7Pz8DQhKVg/exec",
-  // 電話番号（空なら非表示）
-  TEL: "080-5722-3706",
-  INSTAGRAM: "https://www.instagram.com/basic.soccer.school/" // 例 "https://www.instagram.com/xxxx/"（空なら非表示）
+  TEL: "080-5722-3706",          // 電話番号（空なら非表示）
+  INSTAGRAM: "https://www.instagram.com/basic.soccer.school/",
+  LINE: "",                      // LINE公式アカウントのURL（あれば）
+  HERO_VIDEO: ""                 // トップの背景動画（例 "images/hero.mp4"）。空なら写真
 };
 
-/* ---------- スタッフ（staff.html とトップに表示） ---------- */
+/* ---------- スクール情報（現サイトの掲載内容） ---------- */
+const SCHOOL = {
+  target: "5歳前後〜小学6年生（男女）",
+  day: "毎週水曜日",
+  count: "月4〜5回",
+  time: "18:45〜20:00",
+  venue: "フッチ・スポーツパーク pivo",
+  venueArea: "札幌市白石区北郷",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("フッチ・スポーツパーク pivo 札幌市白石区"),
+  office: "札幌市西区八軒5条東4丁目1",
+  rep: "佐藤 玲那也",
+  fees: [
+    { label: "初回体験", en: "FREE TRIAL", price: "無料", note: "まずはお気軽にどうぞ", free: true },
+    { label: "入会金・年会費", en: "ENTRY FEE", price: "0", unit: "円", note: "かかりません" },
+    { label: "月謝", en: "MONTHLY", price: "6,000", unit: "円", note: "水曜日が5回ある月は6,500円", main: true },
+    { label: "単発参加", en: "DROP-IN", price: "2,000", unit: "円", note: "1回あたり" }
+  ],
+  feeNotes: ["兄弟姉妹割引があります。詳しくはお問い合わせください。", "お支払いは最初のレッスン日に現金でお願いします。"],
+  bring: [],      // 持ち物（例 ["ボール（4号球）", "飲み物", "室内シューズ"]）確認できたら入力
+  classes: []     // クラス分け（例 [{ name:"キッズ", target:"年長〜小2" }]）確認できたら入力
+};
+
+/* ---------- コーチ ---------- */
+// en：ローマ字表記（本人確認後に入力） message・license など空欄は非表示
 const STAFF = [
   {
-    id: "sato", name: "佐藤 玲那也", en: "", kana: "", role: "代表", // en 例 "RENAYA SATO"
-    photo: "images/coach1.jpg",
-    message: "（子どもたちへのメッセージを入力）",
-    career: ["アンフィニ（全国出場）", "旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "札幌大学（全国大会出場）", "MIOびわこ滋賀（現：JFLレイラック滋賀）"],
-    license: [] // 例 ["JFA C級コーチ", "JFA キッズリーダー"]
+    id: "sato", name: "佐藤 玲那也", en: "", kana: "", role: "代表", roleEn: "REPRESENTATIVE",
+    photo: "images/coach1.jpg", pos: "50% 30%",
+    message: "", philosophy: "", specialty: [], coaching: [], license: [],
+    career: ["アンフィニ（全国出場）", "旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "札幌大学（全国大会出場）", "MIOびわこ滋賀（現：JFLレイラック滋賀）"]
   },
   {
-    id: "utsumi", name: "内海 三矢", en: "", kana: "", role: "コーチ",
-    photo: "images/coach2.jpg",
-    message: "（子どもたちへのメッセージを入力）",
-    career: ["旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "金沢星稜大学（全国大会出場）"],
-    license: []
+    id: "utsumi", name: "内海 三矢", en: "", kana: "", role: "コーチ", roleEn: "COACH",
+    photo: "images/coach2.jpg", pos: "45% 20%",
+    message: "", philosophy: "", specialty: [], coaching: [], license: [],
+    career: ["旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "金沢星稜大学（全国大会出場）"]
   },
   {
-    id: "ishiguro", name: "石黒 尚", en: "", kana: "", role: "コーチ",
-    photo: "images/coach3.jpg",
-    message: "（子どもたちへのメッセージを入力）",
-    career: ["コンサドーレ札幌U-15（全国出場）", "東海大札幌高校", "札幌大学（全国大会出場）", "小中高大：北海道選抜"],
-    license: []
+    id: "ishiguro", name: "石黒 尚", en: "", kana: "", role: "コーチ", roleEn: "COACH",
+    photo: "images/coach3.jpg", pos: "60% 20%",
+    message: "", philosophy: "", specialty: [], coaching: [], license: [],
+    career: ["コンサドーレ札幌U-15（全国出場）", "東海大札幌高校", "札幌大学（全国大会出場）", "小中高大：北海道選抜"]
   }
 ];
 
-/* ---------- 保護者の声（空なら欄ごと非表示） ---------- */
+/* ---------- 保護者の声（了承を得た実際の声だけ。空なら欄ごと非表示） ---------- */
 const VOICES = [
-  // { text:"子どもが毎週水曜日を楽しみにしています。", who:"小学3年生 保護者 K.S様" },
+  // { catch:"毎週水曜日を楽しみにしています", text:"（本文）", who:"小学3年生 保護者" },
 ];
 
-/* ---------- よくある質問 ---------- */
+/* ---------- よくある質問（確認済みの内容だけ） ---------- */
 const FAQ = [
-  { q:"何歳から参加できますか？", a:"5歳前後から小学6年生までの男女が対象です。サッカーが初めてのお子さまも大歓迎です。" },
-  { q:"体験に費用はかかりますか？", a:"初回の体験は無料です。入会金・年会費もかかりません。" },
-  { q:"月謝の支払い方法は？", a:"月額6,000円（水曜日が5回ある月は6,500円）を、最初のレッスン日に現金でお支払いください。" },
-  { q:"毎週は参加できないのですが…", a:"1回2,000円の単発参加もできます。" },
-  { q:"兄弟で通うと割引はありますか？", a:"兄弟姉妹割引があります。詳しくはお問い合わせください。" }
+  { q: "サッカーが初めてでも参加できますか？", a: "はい。個々のレベルに応じたレッスンをしているので、これからサッカーを始める初心者の方から、プロや強豪校進学を目指す上級者まで幅広く対応しています。" },
+  { q: "何歳から参加できますか？", a: "5歳前後から小学6年生までの男女が対象です。女子選手の指導歴もあり、男女ともに歓迎しています。" },
+  { q: "無料体験はできますか？", a: "はい。初回の体験は無料です。このサイトの無料体験フォーム、またはお電話でお申し込みください。" },
+  { q: "費用はどのくらいかかりますか？", a: "月謝6,000円（水曜日が5回ある月は6,500円）です。入会金・年会費はかかりません。1回2,000円の単発参加もできます。" },
+  { q: "兄弟で通うと割引はありますか？", a: "兄弟姉妹割引があります。詳しくはお問い合わせください。" },
+  { q: "入会方法を教えてください。", a: "まずは無料体験にお申し込みください。担当より折り返しご連絡します。入会後の月謝は、最初のレッスン日に現金でお支払いください。" }
+  // 確認できたら追加：他チームとの掛け持ち／持ち物／保護者の当番／雨天時の対応 など
 ];
 
-/* ---------- スポンサー（空なら欄ごと非表示） ---------- */
-const SPONSORS = [
-  // { name:"株式会社〇〇", logo:"images/sp1.png", url:"https://..." },  ← url が無ければリンクなし
-  { name:"株式会社スタート", logo:"images/sp1.png", url:"https://hokkaido-start.com/" },
-  { name:"株式会社SIGNAL", logo:"images/sp2.png", url:"https://www.sapporo-signal.com/" },
-  { name:"フッチ・スポーツパーク pivo", logo:"images/sp3.png", url:"https://fsp-pivo.com/" },
-  { name:"KJ HOUSEパートナーズ合同会社", logo:"images/sp4.png", url:"https://kj-house-ptn.com/" },
-  { name:"合同会社RAY", logo:"images/sp5.jpg" },
-  { name:"合同会社熊谷プランニング", logo:"images/sp6.jpg", url:"https://kumanoko2024.com/" },
-  { name:"アクアクララ北海道", logo:"images/sp7.jpg", url:"https://hokkaido.aquaclara-web.jp/" },
-  { name:"プロショップ スポテック", logo:"images/sp8.png", url:"https://shop.sportec.jp/" },
-  { name:"美園すずき整骨院", logo:"images/sp9.png" },
-  { name:"みその こどもとおとな整骨院", logo:"images/sp10.jpg", url:"https://www.instagram.com/misono.kodomo.otona0101/" },
-  { name:"牧田 隆史 様", logo:"images/sp11.jpg" },
-  { name:"数川 直哉 様", logo:"images/sp12.jpg" },
+/* ---------- パートナー ---------- */
+// tier（区分）：契約内容が決まったら "MAIN" "OFFICIAL" "SUPPORT" "COMMUNITY" "SUPPLIER" のどれかを入力。
+//   空欄のあいだは区分なしの「PARTNERS」として、同じ大きさで表示します（勝手にランク付けしない）。
+// kind："company"（企業・店舗。個別ページあり）／"person"（個人サポーター）
+// 以下の項目は空欄なら非表示：industry（業種）area（エリア）catch about message services benefits address hours tel sns photo
+const PARTNERS = [
+  { id: "start", name: "株式会社スタート", logo: "images/sp1.png", url: "https://hokkaido-start.com/", kind: "company", tier: "", industry: "", area: "" },
+  { id: "signal", name: "株式会社SIGNAL", logo: "images/sp2.png", url: "https://www.sapporo-signal.com/", kind: "company", tier: "", industry: "", area: "" },
+  { id: "pivo", name: "フッチ・スポーツパーク pivo", logo: "images/sp3.png", url: "https://fsp-pivo.com/", kind: "company", tier: "", industry: "スポーツ施設", area: "札幌市白石区",
+    about: "BASICサッカースクールの活動会場です。" },
+  { id: "kjhouse", name: "KJ HOUSEパートナーズ合同会社", logo: "images/sp4.png", url: "https://kj-house-ptn.com/", kind: "company", tier: "", industry: "", area: "" },
+  { id: "ray", name: "合同会社RAY", logo: "images/sp5.jpg", url: "", kind: "company", tier: "", industry: "", area: "" },
+  { id: "kumagai", name: "合同会社熊谷プランニング", logo: "images/sp6.jpg", url: "https://kumanoko2024.com/", kind: "company", tier: "", industry: "", area: "" },
+  { id: "aquaclara", name: "アクアクララ北海道", logo: "images/sp7.jpg", url: "https://hokkaido.aquaclara-web.jp/", kind: "company", tier: "", industry: "ウォーターサーバー", area: "" },
+  { id: "sportec", name: "プロショップ スポテック", logo: "images/sp8.png", url: "https://shop.sportec.jp/", kind: "company", tier: "", industry: "スポーツ用品店", area: "" },
+  { id: "suzuki", name: "美園すずき整骨院", logo: "images/sp9.png", url: "", kind: "company", tier: "", industry: "整骨院・ボディケア", area: "" },
+  { id: "misono", name: "みその こどもとおとな整骨院", logo: "images/sp10.jpg", url: "", kind: "company", tier: "", industry: "整骨院・ボディケア", area: "",
+    sns: { instagram: "https://www.instagram.com/misono.kodomo.otona0101/" } },
+  { id: "makita", name: "牧田 隆史 様", logo: "images/sp11.jpg", kind: "person" },
+  { id: "kazukawa", name: "数川 直哉 様", logo: "images/sp12.jpg", kind: "person" }
+];
+
+// パートナー区分（表示名と順番）
+const TIERS = [
+  { key: "MAIN", en: "MAIN PARTNER", jp: "メインパートナー" },
+  { key: "OFFICIAL", en: "OFFICIAL PARTNER", jp: "公式パートナー" },
+  { key: "SUPPORT", en: "SUPPORT PARTNER", jp: "サポートパートナー" },
+  { key: "COMMUNITY", en: "COMMUNITY PARTNER", jp: "地域協力企業・店舗" },
+  { key: "SUPPLIER", en: "OFFICIAL SUPPLIER", jp: "物品・サービス提供企業" },
+  { key: "", en: "PARTNERS", jp: "パートナー企業・店舗" }
+];
+
+// コンテンツスポンサー（協賛が正式に決まったものだけ。例 lab:{ label:"PRESENTED BY", partner:"sportec" }）
+const CONTENT_SPONSORS = {
+  lab: null,   // BASIC FOOTBALL LAB（ワンポイント動画）
+  news: null   // ニュース
+};
+
+/* ---------- ニュースのカテゴリ（管理画面の「種別」→ 英字表記） ---------- */
+const NEWS_CATS = {
+  "お知らせ": "INFORMATION", "ブログ": "STORIES", "活動レポート": "REPORT", "トレーニング": "TRAINING",
+  "イベント": "EVENT", "パートナー": "PARTNER", "地域": "COMMUNITY"
+};
+
+/* ---------- 育成メソッド・選ばれる理由・入会の流れ（現サイトの掲載内容にもとづく） ---------- */
+const METHOD = [
+  { en: "THINK", jp: "発想力", text: "自由な発想でプレーを生み出す力を育てます。", photo: "images/hero.jpg", alt: "コーチの話を聞く子どもたち" },
+  { en: "DECIDE", jp: "判断力", text: "答えを押しつけず、試合の中で自分で考えてプレーを選ぶ力を伸ばします。", photo: "images/coach2.jpg", alt: "試合でプレーするコーチ 内海 三矢" },
+  { en: "PLAY", jp: "技術力", text: "イメージをプレーで表現するための、ボールコントロールの基礎を身につけます。個々のレベルに応じたレッスンで、一人ひとりの技術を伸ばします。", photo: "images/coach1.jpg", alt: "ボールを蹴る代表 佐藤 玲那也" }
+];
+const WHY = [
+  { t: "全国大会を経験したコーチ陣", d: "高校・大学の全国大会で活躍した選手や、JFL（日本フットボールリーグ）の元選手が在籍。選手として身につけた知見と技術を、惜しみなく伝えます。" },
+  { t: "自主性を重視した指導", d: "押しつけ型の指導ではなく、子どもたち自身が考え、判断し、表現する力を伸ばします。" },
+  { t: "初心者から上級者まで", d: "個々のレベルに応じたレッスン。プロや強豪校進学を目指す子から、これからサッカーを始める子まで幅広く対応します。" },
+  { t: "通いやすい料金体系", d: "入会金・年会費は0円、月謝6,000円。1回2,000円の単発参加や兄弟姉妹割引もあります。" },
+  { t: "一人ひとりの成長を大切に", d: "女子選手の指導歴もあり、男女ともに歓迎。自分のため・チームのために活躍できる選手を育てます。" }
+];
+const FLOW = [
+  { t: "申し込み", d: "無料体験フォーム、またはお電話でお申し込みください。" },
+  { t: "日程の確認", d: "担当より折り返しご連絡し、体験日を決めます。" },
+  { t: "無料体験", d: "水曜日のレッスンに参加。初回の体験は無料です。" },
+  { t: "入会検討", d: "体験後、ご家庭でご検討ください。入会後の月謝は最初のレッスン日に現金でお支払いいただきます。" }
 ];
 
 /* ---------- 見本データ（GAS_URL 未設定時だけ表示） ---------- */
 const SAMPLE = {
-  posts: [
-    { id:"s1", date:"2026-12-09", kind:"お知らせ", title:"ホームページをリニューアルしました", image:"", body:"いつもBASICサッカースクールをご覧いただきありがとうございます。\nホームページをリニューアルしました。ワンポイント解説の動画集やブログも、順次更新していきます。" },
-    { id:"s2", date:"2026-12-08", kind:"ブログ", title:"（見本）今月の練習テーマ", image:"", body:"ここにブログの本文が入ります。\n管理画面から写真つきで投稿できます。" }
-  ],
-  videos: [
-    { id:"v1", date:"2026-12-09", title:"（見本）ワンポイント解説", url:"https://www.instagram.com/reel/DPV_hw1E5Rm/", category:"ドリブル", note:"管理画面からInstagramやYouTubeのURLを貼るだけで追加できます。" }
-  ]
+  posts: [{ id: "s1", date: "2026-12-09", kind: "お知らせ", title: "ホームページをリニューアルしました", image: "", body: "ホームページをリニューアルしました。" }],
+  videos: [{ id: "v1", date: "2026-12-09", title: "（見本）ワンポイント解説", url: "https://www.instagram.com/reel/DPV_hw1E5Rm/", category: "ドリブル", note: "" }]
 };
 /* ================================================================ */
 
 
 /* ---------- 以下は共通処理（通常は編集不要） ---------- */
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = d => String(d || "").replace(/-/g, ".");
 const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-function img(src, alt) {
-  if (!src) return '<div class="ph-empty">写真</div>';
-  return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph-empty&quot;>写真</div>'">`;
+const $ = (s, el = document) => el.querySelector(s);
+const has = v => Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+const catEn = k => NEWS_CATS[k] || "NEWS";
+const partnerById = id => PARTNERS.find(p => p.id === id);
+const companies = () => PARTNERS.filter(p => p.kind !== "person");
+const persons = () => PARTNERS.filter(p => p.kind === "person");
+const ARROW = '<svg class="arw" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+function img(src, alt, cls = "") {
+  if (!src) return `<div class="ph-empty ${cls}"><span>PHOTO</span></div>`;
+  return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph-empty&quot;><span>PHOTO</span></div>'">`;
+}
+function btn(href, jp, cls = "", en = "") {
+  return `<a class="btn ${cls}" href="${href}">${en ? `<span class="btn-en">${en}</span>` : ""}<span>${jp}</span>${ARROW}</a>`;
+}
+// セクション見出し（番号は CSS で自動採番）
+function head(en, jp, opt = {}) {
+  return `<div class="sh ${opt.cls || ""}"><div class="sh-k"><span class="sh-n"></span><span class="sh-line"></span>${opt.kicker || en}</div>
+    <h2 class="sh-t"><span class="en">${en}</span><span class="jp">${jp}</span></h2></div>`;
 }
 
 // 記事・動画の読み込み（1回だけ取得して使い回す）
@@ -96,8 +179,8 @@ function loadData() {
   if (_data) return _data;
   _data = !CONFIG.GAS_URL ? Promise.resolve(SAMPLE)
     : fetch(CONFIG.GAS_URL + "?api=all").then(r => r.json())
-        .then(d => ({ posts: d.posts || [], videos: d.videos || [] }))
-        .catch(() => ({ posts: [], videos: [], error: true }));
+      .then(d => ({ posts: d.posts || [], videos: d.videos || [] }))
+      .catch(() => ({ posts: [], videos: [], error: true }));
   return _data;
 }
 
@@ -105,75 +188,235 @@ function loadData() {
 function embedOf(url) {
   url = String(url || "").trim();
   let m = url.match(/instagram\.com\/(?:[^\/]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_\-]+)/);
-  if (m) return { src: `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed/`, cls: "ig" };
+  if (m) return { src: `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed/`, cls: "ig", type: "Instagram" };
   m = url.match(/youtube\.com\/shorts\/([A-Za-z0-9_\-]{6,})/);
-  if (m) return { src: `https://www.youtube.com/embed/${m[1]}`, cls: "v916" };
+  if (m) return { src: `https://www.youtube.com/embed/${m[1]}`, cls: "v916", thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, type: "YouTube" };
   m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_\-]{6,})/);
-  if (m) return { src: `https://www.youtube.com/embed/${m[1]}`, cls: "v169" };
+  if (m) return { src: `https://www.youtube.com/embed/${m[1]}`, cls: "v169", thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, type: "YouTube" };
   return null;
 }
 
-function videoCard(v) {
-  const e = embedOf(v.url);
-  const frame = e
-    ? `<div class="frame ${e.cls}"><iframe src="${e.src}" loading="lazy" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="${esc(v.title)}"></iframe></div>`
-    : `<div class="frame v169"><div class="ph-empty" style="position:absolute;inset:0">動画</div></div>`;
-  return `<div class="video">${frame}<div class="tx">
-    ${v.category ? `<div class="cat">${esc(v.category)}</div>` : ""}
-    <h3>${esc(v.title)}</h3>
-    ${v.note ? `<p>${esc(v.note)}</p>` : ""}
-    ${v.url ? `<a class="open" href="${esc(v.url)}" target="_blank" rel="noopener">元の投稿を開く</a>` : ""}
-  </div></div>`;
+// 動画カード（一覧用：サムネイル＋再生ボタン → 詳細ページへ）
+function videoCard(v, cls = "") {
+  const e = embedOf(v.url), coach = STAFF.find(s => s.name === v.coach || s.id === v.coach);
+  const thumb = e && e.thumb ? `<img src="${e.thumb}" alt="" loading="lazy">`
+    : `<div class="vthumb-gfx"><span>${esc(v.category || "ONE POINT")}</span></div>`;
+  return `<a class="vcard ${cls}" href="lab.html?id=${encodeURIComponent(v.id)}">
+    <div class="vthumb">${thumb}<span class="play" aria-hidden="true"></span>${e ? `<span class="vsrc">${e.type}</span>` : ""}</div>
+    <div class="vtx">${v.category ? `<span class="cat">${esc(v.category)}</span>` : ""}
+      <h3>${esc(v.title)}</h3>${coach ? `<p class="by">COACH｜${esc(coach.name)}</p>` : ""}</div></a>`;
 }
 
-function postCard(p) {
-  return `<a class="post-card" href="blog.html?id=${encodeURIComponent(p.id)}">
-    <div class="thumb">${p.image ? img(p.image, p.title) : '<div class="ph-empty">BASIC SOCCER SCHOOL</div>'}</div>
-    <div class="tx"><div class="meta"><time>${fmtDate(p.date)}</time><span class="kind ${p.kind === "ブログ" ? "blog" : ""}">${esc(p.kind)}</span></div>
-    <h3>${esc(p.title)}</h3></div></a>`;
+// 記事カード
+function postCard(p, cls = "") {
+  return `<a class="pcard ${cls}" href="news.html?id=${encodeURIComponent(p.id)}">
+    <div class="pthumb">${p.image ? img(p.image, p.title) : `<div class="pthumb-gfx"><span>${catEn(p.kind)}</span></div>`}</div>
+    <div class="ptx"><div class="meta"><span class="cat">${catEn(p.kind)}</span><time>${fmtDate(p.date)}</time></div>
+    <h3>${esc(p.title)}</h3>${cls.includes("big") && p.body ? `<p class="ex">${esc(String(p.body).slice(0, 90))}${String(p.body).length > 90 ? "…" : ""}</p>` : ""}</div></a>`;
 }
 
-// ヘッダー・フッター
+// コンテンツスポンサー表記（協賛が決まっているときだけ）
+function sponsorTag(key) {
+  const s = CONTENT_SPONSORS[key], p = s && partnerById(s.partner);
+  if (!p) return "";
+  return `<a class="sp-tag" href="partner.html?id=${p.id}"><span class="lbl">${esc(s.label || "SUPPORTED BY")}</span>
+    ${p.logo ? `<img src="${esc(p.logo)}" alt="">` : ""}<span class="nm">${esc(p.name)}</span><span class="ad">協賛</span></a>`;
+}
+
+// パートナーロゴ（企業は個別ページへ、個人はリンクなし）
+function partnerLogo(p, cls = "") {
+  const inner = p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy">` : `<span>${esc(p.name)}</span>`;
+  return p.kind === "person" ? `<div class="plogo ${cls}" title="${esc(p.name)}">${inner}</div>`
+    : `<a class="plogo ${cls}" href="partner.html?id=${p.id}" title="${esc(p.name)}">${inner}</a>`;
+}
+
+// パートナー一覧（区分ごと。区分が未設定の企業はまとめて「PARTNERS」）
+function tiersHTML() {
+  const groups = TIERS.map(t => ({ t, list: companies().filter(p => (p.tier || "") === t.key) })).filter(g => g.list.length);
+  const ps = persons();
+  return groups.map(g => `<div class="tier ${g.t.key}"><div class="tier-h"><span class="en">${g.t.en}</span><span class="jp">${g.t.jp}</span></div>
+    <div class="plogos">${g.list.map(p => partnerLogo(p)).join("")}</div></div>`).join("")
+    + (ps.length ? `<div class="tier person"><div class="tier-h"><span class="en">SUPPORTERS</span><span class="jp">個人サポーター</span></div>
+    <div class="plogos">${ps.map(p => partnerLogo(p)).join("")}</div></div>` : "");
+}
+
+// ページ末尾の体験CTA
+function ctaBand(l1 = "START YOUR", l2 = "JOURNEY.", jp = "最初の一歩を、BASICで。") {
+  return `<section class="fcta pitch-draw">${PITCH}<div class="ph"><img src="images/hero.jpg" alt="" loading="lazy"></div>
+    <div class="wrap"><h2 class="rv"><span>${l1}</span><span>${l2}</span></h2><p class="jp rv">${jp}</p>
+    <div class="btns rv">${btn("trial.html", "無料体験に申し込む")}${btn("contact.html", "お問い合わせ", "btn-line")}</div></div></section>`;
+}
+
+// 無料体験・お問い合わせフォーム（既存の Apps Script 受付をそのまま使用）
+function formHTML(type = "無料体験の申し込み") {
+  const opt = ["無料体験の申し込み", "お問い合わせ", "パートナーシップについて"];
+  const biz = type === "パートナーシップについて";
+  return `<form class="form" id="trialForm" novalidate>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="f"><label for="f-type">種別<em>必須</em></label>
+      <select id="f-type" name="type" required>${opt.map(o => `<option${o === type ? " selected" : ""}>${o}</option>`).join("")}</select></div>
+    ${biz ? `<div class="f"><label for="f-company">会社・店舗名</label><input id="f-company" data-company autocomplete="organization"></div>` : ""}
+    <div class="f2">
+      <div class="f"><label for="f-parent">${biz ? "ご担当者のお名前" : "保護者のお名前"}<em>必須</em></label><input id="f-parent" name="parent" required autocomplete="name"></div>
+      ${biz ? "" : `<div class="f"><label for="f-child">お子さまのお名前</label><input id="f-child" name="child"></div>`}
+    </div>
+    ${biz ? "" : `<div class="f2">
+      <div class="f"><label for="f-grade">学年</label>
+        <select id="f-grade" name="grade"><option value="">選択してください</option>${["未就学", "小学1年", "小学2年", "小学3年", "小学4年", "小学5年", "小学6年"].map(g => `<option>${g}</option>`).join("")}</select></div>
+      <div class="f"><label for="f-date">体験希望日（水曜日）</label><input id="f-date" name="date" type="date"></div>
+    </div>`}
+    <div class="f2">
+      <div class="f"><label for="f-tel">電話番号<em>必須</em></label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
+      <div class="f"><label for="f-email">メールアドレス<em>必須</em></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+    </div>
+    <div class="f"><label for="f-msg">${biz ? "ご相談内容" : "ご質問・ご要望"}</label><textarea id="f-msg" name="message"></textarea></div>
+    <p class="f-note">ご入力いただいた個人情報は、お問い合わせへの対応にのみ使用します。<a href="contact.html#privacy">プライバシーポリシー</a></p>
+    <button class="btn btn-wide" type="submit"><span>送信する</span>${ARROW}</button>
+    <p class="form-msg" id="formMsg" role="status"></p>
+  </form>`;
+}
+function bindForm() {
+  const f = $("#trialForm"); if (!f) return;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("#formMsg"), b = f.querySelector("button");
+    if (!f.checkValidity()) { msg.className = "form-msg ng"; msg.textContent = "必須項目（保護者のお名前・電話番号・メールアドレス）をご入力ください。"; f.reportValidity(); return; }
+    if (!CONFIG.GAS_URL) { msg.textContent = "現在フォームの準備中です。お手数ですがお電話でお問い合わせください。"; return; }
+    b.disabled = true; b.querySelector("span").textContent = "送信中…";
+    try {
+      const fd = new FormData(f), co = f.querySelector("[data-company]");
+      if (co && co.value.trim()) fd.set("message", `【会社・店舗名】${co.value.trim()}\n${fd.get("message") || ""}`);
+      await fetch(CONFIG.GAS_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(fd) });
+      f.reset(); msg.className = "form-msg ok"; msg.textContent = "送信しました。担当より折り返しご連絡します。";
+    } catch (err) {
+      msg.className = "form-msg ng"; msg.textContent = "送信できませんでした。時間をおいて再度お試しいただくか、お電話でお問い合わせください。";
+    }
+    b.disabled = false; b.querySelector("span").textContent = "送信する";
+  });
+}
+
+// ピッチラインのグラフィック（ブランド共通の背景）
+const PITCH = `<svg class="pitch" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5">
+  <rect x="40" y="40" width="1120" height="680"/><line x1="600" y1="40" x2="600" y2="720"/><circle cx="600" cy="380" r="110"/>
+  <rect x="40" y="200" width="170" height="360"/><rect x="40" y="290" width="60" height="180"/><path d="M210 310a90 90 0 0 1 0 140"/>
+  <rect x="990" y="200" width="170" height="360"/><rect x="1100" y="290" width="60" height="180"/><path d="M990 310a90 90 0 0 0 0 140"/></g></svg>`;
+// 戦術図パターン
+const TACTIC = `<svg class="tactic" viewBox="0 0 600 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">
+  <circle cx="90" cy="300" r="12"/><circle cx="250" cy="120" r="12"/><circle cx="420" cy="250" r="12"/>
+  <path d="M100 290 C170 220 200 160 238 128" stroke-dasharray="6 7"/><path d="M262 130 C330 160 370 200 408 240" stroke-dasharray="6 7"/>
+  <path d="M432 244 L540 150"/><path d="M528 146 L540 150 L536 162"/>
+  <path d="M150 90l18 18M168 90l-18 18M330 330l18 18M348 330l-18 18M500 320l18 18M518 320l-18 18"/></g></svg>`;
+
+// ヘッダー・フッター・ナビゲーション
+const NAV = [
+  ["about.html", "ABOUT", "BASICについて"], ["school.html", "SCHOOL", "スクール案内"], ["coaches.html", "COACHES", "コーチ紹介"],
+  ["lab.html", "FOOTBALL LAB", "上達コンテンツ"], ["news.html", "NEWS", "ニュース"], ["partners.html", "PARTNERS", "パートナー"]
+];
 (function layout() {
   const page = location.pathname.split("/").pop() || "index.html";
-  const items = [
-    ["index.html", "ホーム"], ["staff.html", "スタッフ"], ["videos.html", "ワンポイント動画"],
-    ["blog.html", "ブログ・お知らせ"], ["index.html#fee", "料金"]
-  ];
-  const nav = items.map(([h, t]) => `<li><a href="${h}" class="${h === page ? "on" : ""}">${t}</a></li>`).join("");
-  document.body.insertAdjacentHTML("afterbegin", `
-  <header><div class="wrap hd">
-    <a class="logo" href="index.html"><img src="images/logo.png" alt="" onerror="this.remove()">BASIC SOCCER SCHOOL</a>
-    <button class="menu-btn" aria-label="メニュー" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
-    <nav><ul>${nav}<li><a class="hd-cta" href="index.html#trial">無料体験</a></li></ul></nav>
-  </div></header>`);
-  document.body.insertAdjacentHTML("beforeend", `
-  <footer><div class="wrap">
-    <div class="flogo"><img src="images/logo.png" alt="" onerror="this.remove()">BASIC SOCCER SCHOOL</div>
-    <div class="fnav">${items.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="index.html#trial">無料体験</a>
-      ${CONFIG.INSTAGRAM ? `<a href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a>` : ""}</div>
-    <p>代表　佐藤 玲那也<br>事務所　札幌市西区八軒5条東4丁目1
-    ${CONFIG.TEL ? `<br>電話　<a style="color:#fff" href="tel:${esc(CONFIG.TEL)}">${esc(CONFIG.TEL)}</a>` : ""}</p>
-    <small>© ${new Date().getFullYear()} BASIC SOCCER SCHOOL</small>
-  </div></footer>`);
-  document.body.insertAdjacentHTML("beforeend", `<div class="fixed-cta">
-    ${CONFIG.TEL ? `<a class="tel" href="tel:${esc(CONFIG.TEL)}" >電話</a>` : ""}
-    <a href="index.html#trial">無料体験に申し込む</a></div>`);
-  document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => document.querySelector("nav").classList.remove("open")));
+  const cur = { "coach.html": "coaches.html", "partner.html": "partners.html", "partnership.html": "partners.html" }[page] || page;
+  const main = companies().find(p => p.tier === "MAIN");
+  const navHTML = NAV.map(([h, en, jp]) => `<li><a href="${h}"${h === cur ? ' class="on" aria-current="page"' : ""}><span class="en">${en}</span><span class="jp">${jp}</span></a></li>`).join("");
 
-  // フォームが見えている間はスマホ下部のボタンを隠す
-  const trial = document.getElementById("trial"), cta = document.querySelector(".fixed-cta");
-  if (trial && "IntersectionObserver" in window)
-    new IntersectionObserver(([e]) => cta.classList.toggle("hide", e.isIntersecting)).observe(trial);
+  document.body.insertAdjacentHTML("afterbegin", `
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="gh" id="gh"><div class="gh-in">
+    <a class="brand" href="index.html" aria-label="BASICサッカースクール ホーム">
+      <span class="brand-mark"><img src="images/logo.png" alt=""></span>
+      <span class="brand-tx"><b>BASIC</b><small>SOCCER SCHOOL</small></span></a>
+    <nav class="gnav" aria-label="メインメニュー"><ul>${navHTML}</ul></nav>
+    <div class="gh-r">
+      ${main ? `<a class="gh-sp" href="partner.html?id=${main.id}"><small>MAIN PARTNER</small><img src="${esc(main.logo)}" alt="${esc(main.name)}"></a>` : ""}
+      <a class="gh-cta" href="trial.html"><span>無料体験に申し込む</span>${ARROW}</a>
+      <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="ovl"><i></i><i></i><span>MENU</span></button>
+    </div>
+  </div></header>
+  <div class="ovl" id="ovl" aria-hidden="true">${PITCH}
+    <div class="ovl-in">
+      <ul class="ovl-nav"><li><a href="index.html"><span class="en">HOME</span><span class="jp">ホーム</span></a></li>${navHTML}
+        <li><a href="trial.html"><span class="en">FREE TRIAL</span><span class="jp">無料体験</span></a></li>
+        <li><a href="contact.html"><span class="en">CONTACT</span><span class="jp">お問い合わせ</span></a></li></ul>
+      <div class="ovl-side">
+        ${btn("trial.html", "無料体験に申し込む", "btn-wide")}
+        ${CONFIG.TEL ? `<a class="ovl-tel" href="tel:${esc(CONFIG.TEL)}"><small>TEL｜代表 佐藤</small>${esc(CONFIG.TEL)}</a>` : ""}
+        <p class="ovl-sns">${CONFIG.INSTAGRAM ? `<a href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">INSTAGRAM</a>` : ""}${CONFIG.LINE ? `<a href="${esc(CONFIG.LINE)}" target="_blank" rel="noopener">LINE</a>` : ""}</p>
+      </div>
+    </div></div>`);
+
+  const plist = PARTNERS.map(p => partnerLogo(p)).join("");
+  document.body.insertAdjacentHTML("beforeend", `
+  <footer class="gf">
+    ${PARTNERS.length && !["partners.html", "partner.html", "partnership.html"].includes(page) ? `<div class="gf-partners"><div class="wrap">
+      <div class="gf-ph"><p class="en">OUR PARTNERS</p><p class="jp">BASICサッカースクールは、以下の企業・個人の皆さまに支えられています。</p></div>
+      <div class="gf-logos">${plist}</div>
+      <div class="gf-plinks"><a class="tlink" href="partners.html">パートナー一覧 ${ARROW}</a><a class="tlink" href="partnership.html">パートナー募集 ${ARROW}</a></div>
+    </div></div>` : ""}
+    <div class="gf-main">${PITCH}<div class="wrap">
+      <div class="gf-top">
+        <div class="gf-brand">
+          <a class="brand" href="index.html"><span class="brand-mark"><img src="images/logo.png" alt=""></span><span class="brand-tx"><b>BASIC</b><small>SOCCER SCHOOL</small></span></a>
+          <p class="gf-copy">MORE THAN A FOOTBALL SCHOOL.</p>
+          <dl class="gf-info"><dt>会場</dt><dd>${esc(SCHOOL.venue)}（${esc(SCHOOL.venueArea)}）</dd>
+            <dt>日時</dt><dd>${esc(SCHOOL.day)} ${esc(SCHOOL.time)}</dd>
+            <dt>事務所</dt><dd>${esc(SCHOOL.office)}</dd>
+            <dt>代表</dt><dd>${esc(SCHOOL.rep)}</dd>
+            ${CONFIG.TEL ? `<dt>電話</dt><dd><a href="tel:${esc(CONFIG.TEL)}">${esc(CONFIG.TEL)}</a></dd>` : ""}</dl>
+        </div>
+        <div class="gf-map">
+          <ul><li><a href="index.html">HOME</a></li>${NAV.map(([h, en, jp]) => `<li><a href="${h}">${en}<small>${jp}</small></a></li>`).join("")}</ul>
+          <ul><li><a href="trial.html">FREE TRIAL<small>無料体験</small></a></li><li><a href="contact.html">CONTACT<small>お問い合わせ</small></a></li>
+            <li><a href="partnership.html">BECOME A PARTNER<small>パートナー募集</small></a></li>
+            ${CONFIG.INSTAGRAM ? `<li><a href="${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">INSTAGRAM<small>公式インスタグラム</small></a></li>` : ""}</ul>
+        </div>
+        <div class="gf-cta">${btn("trial.html", "無料体験に申し込む", "btn-wide")}${btn("contact.html", "お問い合わせ", "btn-line btn-wide")}</div>
+      </div>
+      <div class="gf-big" aria-hidden="true">BEYOND THE BASIC.</div>
+      <div class="gf-bottom"><a href="contact.html#privacy">プライバシーポリシー</a><small>© ${new Date().getFullYear()} BASIC SOCCER SCHOOL</small></div>
+    </div></div>
+  </footer>
+  <nav class="bnav" aria-label="クイックメニュー">
+    <a href="index.html"${cur === "index.html" ? ' class="on"' : ""}><span class="en">HOME</span><span>ホーム</span></a>
+    <a href="school.html"${cur === "school.html" ? ' class="on"' : ""}><span class="en">SCHOOL</span><span>スクール案内</span></a>
+    <a href="school.html#schedule"><span class="en">SCHEDULE</span><span>日程</span></a>
+    <a href="partners.html"${cur === "partners.html" ? ' class="on"' : ""}><span class="en">PARTNERS</span><span>パートナー</span></a>
+    <a class="bnav-cta" href="trial.html"><span class="en">FREE TRIAL</span><span>無料体験</span></a>
+  </nav>`);
+
+  // メニュー開閉
+  const ovl = $("#ovl"), mb = $("#menuBtn");
+  const setMenu = open => {
+    document.body.classList.toggle("menu-open", open); ovl.setAttribute("aria-hidden", !open);
+    mb.setAttribute("aria-expanded", open); mb.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+  };
+  mb.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  ovl.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  // スクロールでヘッダーの背景を変える
+  const gh = $("#gh"), onScroll = () => gh.classList.toggle("scrolled", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 })();
 
-// スクロールでふわっと表示（.reveal をつけた要素。後から追加された要素にも対応）
-(function reveal() {
-  if (!("IntersectionObserver" in window)) return;
-  document.documentElement.classList.add("js");
+// アニメーション（スクロールで表示・ページ遷移）。動きを減らす設定では無効
+(function motion() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js-motion");
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -8% 0px" });
-  const scan = () => document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
-  scan(); setTimeout(scan, 0); setTimeout(scan, 1500);
+  }), { rootMargin: "0px 0px -10% 0px" });
+  const scan = () => document.querySelectorAll(".rv:not(.in), .sh:not(.in), .pitch-draw:not(.in)").forEach(el => io.observe(el));
+  window.rescan = scan;
+  scan(); addEventListener("load", scan);
+  // 同じサイト内のリンクは短くフェードしてから移動
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a");
+    if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || a.hasAttribute("download")) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname === location.pathname || /^(tel|mailto):/.test(a.href)) return;
+    e.preventDefault(); document.body.classList.add("leaving");
+    setTimeout(() => location.href = a.href, 180);
+  });
+  addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 })();
+window.rescan = window.rescan || (() => {});

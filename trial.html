@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FREE TRIAL｜無料体験｜BASICサッカースクール</title>
+<meta name="description" content="BASICサッカースクールの無料体験。初回体験は無料です。参加対象・場所・時間・参加までの流れ・申し込みフォーム。">
+<meta property="og:title" content="FREE TRIAL｜無料体験｜BASICサッカースクール">
+<meta property="og:description" content="BASICサッカースクールの無料体験。初回体験は無料です。参加対象・場所・時間・参加までの流れ・申し込みフォーム。">
+<meta property="og:image" content="https://basic-soccer.com/images/hero.jpg">
+<meta name="theme-color" content="#101112">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+
+<section class="hero pitch-draw" style="min-height:min(88vh,820px)">
+  <div class="hero-media"><img src="images/hero.jpg" alt="BASICサッカースクールの練習風景"></div><svg class="pitch" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="40" y="40" width="1120" height="680"/><line x1="600" y1="40" x2="600" y2="720"/><circle cx="600" cy="380" r="110"/><rect x="990" y="200" width="170" height="360"/><rect x="1100" y="290" width="60" height="180"/><path d="M990 310a90 90 0 0 0 0 140"/></g></svg>
+  <div class="hero-in">
+    <p class="crumb"><a href="index.html">HOME</a><span>FREE TRIAL</span></p>
+    <p class="hero-k st s1">FREE TRIAL｜初回体験無料</p>
+    <h1 class="h-long"><span class="ln"><span>FIRST STEP.</span></span><span class="ln"><span>FIRST CHALLENGE.</span></span></h1>
+    <p class="hero-jp st s2">サッカーを楽しむ、最初の一歩。</p>
+    <div class="btns st s3"><a class="btn" href="#form"><span>申し込みフォームへ</span><svg class="arw" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap g12" style="row-gap:32px;align-items:center">
+    <div class="ps-l"><div id="h1"></div></div>
+    <div class="ps-r"><p class="quote">初回の体験は<span style="color:var(--navy)">無料</span>です。</p>
+      <p style="margin-top:20px;color:var(--mid)">サッカーが初めてのお子さまも大歓迎です。個々のレベルに応じたレッスンなので、実際の練習に参加して雰囲気を確かめてください。</p></div>
+  </div>
+</section>
+
+<section class="sec off" id="info">
+  <div class="wrap guide">
+    <div id="h2"></div>
+    <div><dl class="dl" id="infoDl"></dl><div class="btns on-light" style="margin-top:24px" id="mapBtn"></div></div>
+  </div>
+</section>
+
+<section class="sec dark" id="flow">
+  <div class="wrap"><div id="h5"></div><ol class="flow" id="flowList"></ol></div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-wrap"><div id="h6"></div><div class="faq" id="faqList"></div></div>
+</section>
+
+<section class="sec off" id="form">
+  <div class="wrap trial-grid">
+    <div class="trial-side"><div id="h7"></div>
+      <p class="lead">下のフォームからお申し込みください。担当より折り返しご連絡します。</p>
+      <div id="telBox"></div></div>
+    <div id="formBox"></div>
+  </div>
+</section>
+</main>
+
+<script src="common.js"></script>
+<script>
+$("#h1").outerHTML = head("ABOUT TRIAL", "無料体験について");
+$("#h2").outerHTML = head("TRIAL INFO", "参加対象・場所・時間");
+$("#h5").outerHTML = head("HOW TO JOIN", "参加までの流れ");
+$("#h6").outerHTML = head("FAQ", "よくある質問");
+$("#h7").outerHTML = head("ENTRY", "無料体験に申し込む");
+$("#infoDl").innerHTML = `
+  <div><dt>参加対象<small>TARGET</small></dt><dd>${esc(SCHOOL.target)}<small>サッカーが初めてでも大丈夫です</small></dd></div>
+  <div><dt>場所<small>PLACE</small></dt><dd>${esc(SCHOOL.venue)}<small>${esc(SCHOOL.venueArea)}</small></dd></div>
+  <div><dt>日時<small>SCHEDULE</small></dt><dd>${esc(SCHOOL.day)} ${esc(SCHOOL.time)}</dd></div>
+  <div><dt>料金<small>PRICE</small></dt><dd>無料<small>初回の体験のみ</small></dd></div>
+  ${has(SCHOOL.bring) ? `<div><dt>持ち物<small>ITEMS</small></dt><dd>${SCHOOL.bring.map(esc).join("、")}</dd></div>` : ""}`;
+$("#mapBtn").innerHTML = `<a class="btn btn-dark" href="${SCHOOL.mapUrl}" target="_blank" rel="noopener"><span>会場の地図を開く</span>${ARROW}</a>`;
+$("#flowList").innerHTML = FLOW.map(f => `<li class="rv"><h3>${f.t}</h3><p>${f.d}</p></li>`).join("");
+$("#faqList").innerHTML = FAQ.map(f => `<details><summary>${esc(f.q)}</summary><div class="a"><p>${esc(f.a)}</p></div></details>`).join("");
+$("#telBox").innerHTML = CONFIG.TEL ? `<a class="big-tel" href="tel:${esc(CONFIG.TEL)}"><small>お電話でのお申し込み（代表：佐藤）</small>${esc(CONFIG.TEL)}</a>` : "";
+$("#formBox").innerHTML = formHTML("無料体験の申し込み"); bindForm();
+rescan();
+</script>
+</body>
+</html>
