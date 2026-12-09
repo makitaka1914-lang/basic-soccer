@@ -322,7 +322,7 @@ const NAV = [
   <a class="skip" href="#main">本文へ移動</a>
   <header class="gh" id="gh"><div class="gh-in">
     <a class="brand" href="index.html" aria-label="BASICサッカースクール ホーム">
-      <span class="brand-mark"><img src="images/logo.png" alt=""></span>
+      <span class="brand-mark"><img src="images/emblem.png" alt=""></span>
       <span class="brand-tx"><b>BASIC</b><small>SOCCER SCHOOL</small></span></a>
     <nav class="gnav" aria-label="メインメニュー"><ul>${navHTML}</ul></nav>
     <div class="gh-r">
@@ -354,7 +354,7 @@ const NAV = [
     <div class="gf-main">${PITCH}<div class="wrap">
       <div class="gf-top">
         <div class="gf-brand">
-          <a class="brand" href="index.html"><span class="brand-mark"><img src="images/logo.png" alt=""></span><span class="brand-tx"><b>BASIC</b><small>SOCCER SCHOOL</small></span></a>
+          <a class="brand" href="index.html"><span class="brand-mark"><img src="images/emblem.png" alt=""></span><span class="brand-tx"><b>BASIC</b><small>SOCCER SCHOOL</small></span></a>
           <p class="gf-copy">MORE THAN A FOOTBALL SCHOOL.</p>
           <dl class="gf-info"><dt>会場</dt><dd>${esc(SCHOOL.venue)}（${esc(SCHOOL.venueArea)}）</dd>
             <dt>日時</dt><dd>${esc(SCHOOL.day)} ${esc(SCHOOL.time)}</dd>
