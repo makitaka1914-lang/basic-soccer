@@ -60,6 +60,7 @@
 - 変更後はローカルでブラウザ表示を確認（スマホ幅も）
   - `node _tools/serve.js` → http://localhost:8000/ （PC）、http://localhost:8000/__mobile （375/390/414px を並べて表示）
   - 画面の自動確認は、iframe で幅を固定して撮る（Chrome ヘッドレスの --window-size だけだと狭い幅を正しく再現できない）
+- style.css / common.js を変えたら、全 HTML の `?v=日付` を更新する（スマホのキャッシュで古いCSSのまま表示されるのを防ぐ）
 - 文言は日本語。事実が不明な箇所は「（〜を入力）」のまま残す
 
 ## クラウド（スマホ・iPad の Claude）から作業するとき
