@@ -6,7 +6,7 @@
 /* ---------- 設定 ---------- */
 const CONFIG = {
   // Apps Script（管理画面）をデプロイしたURL。空なら下の「見本データ」を表示
-  GAS_URL: "",
+  GAS_URL: "https://script.google.com/macros/s/AKfycbwQGG8kIn990y5hIc6lFyWdqZAcRLKtd8D4QgFhlRefjw38bh1Zj6ZvrMXY7Pz8DQhKVg/exec",
   // 電話番号（空なら非表示）
   TEL: "080-5722-3706",
   INSTAGRAM: "https://www.instagram.com/basic.soccer.school/" // 例 "https://www.instagram.com/xxxx/"（空なら非表示）

@@ -22,7 +22,9 @@
 - common.js … 設定（GAS_URL・TEL・INSTAGRAM）、STAFF、VOICES、FAQ、SPONSORS、SAMPLE、共通処理（ヘッダー・フッター・データ読み込み・埋め込み）
 - CNAME … basic-soccer.com（まだ作っていない。DNS 切り替え時に追加する。先に置くと github.io での試験公開ができない）
 - images/ … 写真（logo.png, hero.jpg, hero.mp4, about.png, reason1-3.jpg, coach1-3.jpg, g1-4.jpg, sp*.png）
-- gas/Code.gs, gas/Admin.html … Apps Script（GitHub Pages には不要。clasp で管理予定）
+- gas/Code.gs, gas/Admin.html, gas/appsscript.json … Apps Script（clasp で管理。.clasp.json がプロジェクトの紐づけ）
+  - 更新：`clasp push` → `clasp update-deployment AKfycbwQGG8kIn990y5hIc6lFyWdqZAcRLKtd8D4QgFhlRefjw38bh1Zj6ZvrMXY7Pz8DQhKVg`（URL は変わらない）
+  - PowerShell では実行ポリシーで `clasp` が動かないので `clasp.cmd` を使う
 - README.md … 公開手順（STEP1〜6）
 - _tools/serve.js … ローカル確認用サーバー（`_` 始まりなので GitHub Pages では公開されない）
 
@@ -44,7 +46,7 @@
 ## 進捗
 - [x] サイト一式・管理システムのコード作成
 - [ ] 写真・文章の差し替え
-- [ ] Apps Script をデプロイし GAS_URL を common.js に設定
+- [x] Apps Script をデプロイし GAS_URL を common.js に設定（牧田さんの Google アカウント。スプレッドシート「BASIC 管理」に紐づく）
 - [x] GitHub リポジトリ作成（https://github.com/makitaka1914-lang/basic-soccer 、公開、ブランチ main）
 - [x] GitHub Pages で試験公開（https://makitaka1914-lang.github.io/basic-soccer/ 、main に push すると数分で反映）
 - [ ] DNS 切り替え・HTTPS 有効化
