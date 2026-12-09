@@ -46,7 +46,7 @@
 - [ ] 写真・文章の差し替え
 - [ ] Apps Script をデプロイし GAS_URL を common.js に設定
 - [x] GitHub リポジトリ作成（https://github.com/makitaka1914-lang/basic-soccer 、公開、ブランチ main）
-- [ ] GitHub Pages で試験公開
+- [x] GitHub Pages で試験公開（https://makitaka1914-lang.github.io/basic-soccer/ 、main に push すると数分で反映）
 - [ ] DNS 切り替え・HTTPS 有効化
 - [ ] 旧 WordPress サーバー解約（1〜2週間様子を見てから）
 
