@@ -25,7 +25,7 @@
 - common.js … ★データはここ：CONFIG, SCHOOL, STAFF, VOICES, FAQ, PARTNERS（tier/industry/area 等。空欄は非表示）, TIERS, CONTENT_SPONSORS, METHOD, WHY, FLOW。共通処理（ヘッダー・全画面メニュー・スマホ下部ナビ・フッター・フォーム・アニメーション）
 - 方針：未確認の情報は空欄のまま＝サイトに出さない。スポンサー区分（tier）は契約が決まるまで空欄（勝手にランク付けしない）
 - CNAME … basic-soccer.com（まだ作っていない。DNS 切り替え時に追加する。先に置くと github.io での試験公開ができない）
-- images/ … 写真（logo.png, hero.jpg, hero.mp4, about.png, reason1-3.jpg, coach1-3.jpg, g1-4.jpg, sp*.png）
+- images/ … 写真（emblem.png＝エンブレム透過PNG（元画像 227px。高解像度版があれば差し替え）, logo.png（旧・未使用）, hero.jpg, hero.mp4, about.png, reason1-3.jpg, coach1-3.jpg, g1-4.jpg, sp*.png）
 - gas/Code.gs, gas/Admin.html, gas/appsscript.json … Apps Script（clasp で管理。.clasp.json がプロジェクトの紐づけ）
   - 更新：`clasp push` → `clasp update-deployment AKfycbwQGG8kIn990y5hIc6lFyWdqZAcRLKtd8D4QgFhlRefjw38bh1Zj6ZvrMXY7Pz8DQhKVg`（URL は変わらない）
   - PowerShell では実行ポリシーで `clasp` が動かないので `clasp.cmd` を使う
