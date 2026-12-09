@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブログ・お知らせ｜BASICサッカースクール</title>
+<meta name="description" content="BASICサッカースクールのブログ・お知らせ。">
+<link rel="icon" href="images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="page-hero" id="hero"><div class="wrap">
+    <div class="sec-en">News &amp; Blog</div>
+    <h1>ブログ・お知らせ</h1>
+  </div></div>
+
+  <section><div class="wrap" id="main"><p class="empty">読み込み中…</p></div></section>
+</main>
+
+<script src="common.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const main = document.getElementById("main");
+
+loadData().then(d => {
+  // 記事1件の表示
+  if (id) {
+    const p = d.posts.find(x => String(x.id) === id);
+    document.getElementById("hero").remove();
+    main.classList.add("narrow", "article");
+    if (!p) { main.innerHTML = '<p class="empty">記事が見つかりませんでした。</p><a class="back" href="blog.html">← 一覧に戻る</a>'; return; }
+    document.title = p.title + "｜BASICサッカースクール";
+    main.innerHTML = `
+      <div class="meta"><time>${fmtDate(p.date)}</time><span class="kind ${p.kind === "ブログ" ? "blog" : ""}">${esc(p.kind)}</span></div>
+      <h1>${esc(p.title)}</h1>
+      ${p.image ? `<div class="cover">${img(p.image, p.title)}</div>` : '<div style="height:24px"></div>'}
+      <div class="body">${linkify(p.body)}</div>
+      <a class="back" href="blog.html">← 一覧に戻る</a>`;
+    return;
+  }
+
+  // 一覧
+  main.innerHTML = `<div class="tabs" id="tabs">${["すべて", "ブログ", "お知らせ"].map(c => `<button type="button" data-c="${c}">${c}</button>`).join("")}</div><div class="posts" id="list"></div>`;
+  const show = cat => {
+    const list = cat === "すべて" ? d.posts : d.posts.filter(p => p.kind === cat);
+    document.getElementById("list").innerHTML = list.length ? list.map(postCard).join("") : '<p class="empty">まだありません</p>';
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.c === cat));
+  };
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => show(b.dataset.c));
+  show("すべて");
+});
+</script>
+</body>
+</html>

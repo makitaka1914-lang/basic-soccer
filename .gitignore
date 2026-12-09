@@ -1,0 +1,11 @@
+# 個人のローカル設定
+.claude/settings.local.json
+
+# OS が作るファイル
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 依存関係・ログ
+node_modules/
+*.log

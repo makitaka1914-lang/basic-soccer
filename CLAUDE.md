@@ -1,0 +1,56 @@
+# BASICサッカースクール ホームページ（basic-soccer.com）
+
+札幌市白石区の子ども向けサッカースクール「BASICサッカースクール」のサイト作り直し。
+既存は他者制作の WordPress（OnePress テーマ）。これを静的サイト＋Apps Script に置き換え、ドメインを付け替える。
+作業者：牧田（地域おこし協力隊）。更新担当はおそらく代表の佐藤さん（非エンジニア）。
+
+## 方針（決定済み）
+- 公開：GitHub Pages（静的サイト）。独自ドメイン basic-soccer.com を付け替え
+- 動的データ：Google Apps Script（Webアプリ）＋スプレッドシート
+  - 記事（ブログ／お知らせ）・ワンポイント動画の管理画面、無料体験フォームの受付
+  - 公開サイトは `GAS_URL?api=all` から JSON を取得（5分キャッシュ）
+- ドメインのメール（@basic-soccer.com）は使っていない → DNS は A レコード／CNAME の変更だけで良い
+- ベンチマーク：https://www.fcreal.net/ （赤・黄・濃グレー配色、大きな英字見出し、トップ動画背景、バナー、FAQ、スマホ固定の体験ボタン）
+- 牧田さんの好み：「足すのではなく削る」。不要な機能は増やさない
+
+## ファイル構成
+- index.html … ホーム（ヒーロー／バナー／News／About（スクールについて）／選ばれる理由／保護者の声／コーチ／動画／場所／料金／FAQ／写真／スポンサー／無料体験フォーム）
+- staff.html … スタッフ紹介（詳細）
+- videos.html … ワンポイント解説動画集（Instagramリール・YouTube埋め込み、カテゴリ絞り込み）
+- blog.html … ブログ・お知らせ一覧／`?id=` で記事ページ
+- style.css … 共通デザイン。冒頭の CSS 変数で配色
+- common.js … 設定（GAS_URL・TEL・INSTAGRAM）、STAFF、VOICES、FAQ、SPONSORS、SAMPLE、共通処理（ヘッダー・フッター・データ読み込み・埋め込み）
+- CNAME … basic-soccer.com
+- images/ … 写真（logo.png, hero.jpg, hero.mp4, about.png, reason1-3.jpg, coach1-3.jpg, g1-4.jpg, sp*.png）
+- gas/Code.gs, gas/Admin.html … Apps Script（GitHub Pages には不要。clasp で管理予定）
+- README.md … 公開手順（STEP1〜6）
+- _tools/serve.js … ローカル確認用サーバー（`_` 始まりなので GitHub Pages では公開されない）
+
+## 掲載情報（現サイトから確認済み）
+- 対象：5歳前後〜小学6年生の男女。押しつけない指導で発想力・判断力・技術力を伸ばす
+- 会場：フッチ・スポーツパーク pivo（札幌市白石区北郷）／毎週水曜 18:45〜20:00（月4〜5回）
+- 料金：初回体験無料、入会金・年会費無料、月謝6,000円（水曜5回の月は6,500円）、単発2,000円、兄弟姉妹割引あり、初回レッスン日に現金払い
+- 代表：佐藤 玲那也／コーチ：内海 三矢、石黒 尚
+- 事務所：札幌市西区八軒5条東4丁目1
+- 電話：080-5722-3706（代表：佐藤）
+- Instagram：https://www.instagram.com/basic.soccer.school/
+- スポンサー：元サイトの12件（sp1〜sp12、順番も元サイトどおり）を common.js の SPONSORS に登録済み
+
+## 未入力・要確認（推測で埋めないこと）
+- コーチのメッセージ・資格・読み（kana）・ローマ字（en）
+- 保護者の声（了承を得た実際の声のみ）
+- 写真一式（現サイトから牧田さんが保存予定）
+
+## 進捗
+- [x] サイト一式・管理システムのコード作成
+- [ ] 写真・文章の差し替え
+- [ ] Apps Script をデプロイし GAS_URL を common.js に設定
+- [ ] GitHub リポジトリ作成・Pages で試験公開
+- [ ] DNS 切り替え・HTTPS 有効化
+- [ ] 旧 WordPress サーバー解約（1〜2週間様子を見てから）
+
+## 作業ルール
+- 変更後はローカルでブラウザ表示を確認（スマホ幅も）
+  - `node _tools/serve.js` → http://localhost:8000/ （PC）、http://localhost:8000/__mobile （375/390/414px を並べて表示）
+  - 画面の自動確認は、iframe で幅を固定して撮る（Chrome ヘッドレスの --window-size だけだと狭い幅を正しく再現できない）
+- 文言は日本語。事実が不明な箇所は「（〜を入力）」のまま残す

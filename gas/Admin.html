@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:"Noto Sans JP",sans-serif;margin:0;background:#F4F8F6;color:#1E2A26;font-size:16px}
+  .wrap{max-width:680px;margin:0 auto;padding:20px}
+  h1{font-size:20px;margin:0 0 16px}
+  .card{background:#fff;border:1px solid #E3E8E6;border-radius:12px;padding:18px;margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+  input,textarea,select{width:100%;font:inherit;padding:11px;border:1px solid #C9D2CE;border-radius:8px;background:#fff}
+  textarea{min-height:200px;line-height:1.8}
+  button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+  .main{background:#0B6E4F;color:#fff}
+  .sub{background:#E3E8E6;color:#1E2A26}
+  .del{background:none;color:#C0392B;padding:6px 8px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #E3E8E6}
+  .item:last-child{border:0}
+  .item small{color:#5E6B66}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#E3E8E6;margin-left:6px;white-space:nowrap}
+  .badge.on{background:#0B6E4F;color:#fff}
+  .msg{font-weight:700;color:#0B6E4F;min-height:1.5em;margin:10px 0 0}
+  .hide{display:none}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tabs button{flex:1;background:#fff;border:1px solid #E3E8E6}
+  .tabs button.on{background:#0B6E4F;color:#fff;border-color:#0B6E4F}
+  .check{display:flex;gap:8px;align-items:center;font-weight:400}
+  .check input{width:auto}
+  .hint{font-size:13px;color:#5E6B66;margin-top:4px}
+  #pImgPrev img{max-width:100%;border-radius:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BASICサッカースクール 管理画面</h1>
+
+  <div id="login" class="card">
+    <label>パスワード</label>
+    <input id="pass" type="password" onkeydown="if(event.key==='Enter')login()">
+    <div class="row"><button class="main" onclick="login()">ログイン</button></div>
+    <p class="msg" id="loginMsg" style="color:#C0392B"></p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="tabs">
+      <button id="tab-posts" class="on" onclick="tab('posts')">ブログ・お知らせ</button>
+      <button id="tab-videos" onclick="tab('videos')">ワンポイント動画</button>
+    </div>
+
+    <!-- 記事 -->
+    <div id="pane-posts">
+      <div class="card">
+        <b id="pTitleLabel">記事を書く</b>
+        <input type="hidden" id="pId">
+        <label>種別</label>
+        <select id="pKind"><option>ブログ</option><option>お知らせ</option></select>
+        <label>日付</label><input id="pDate" type="date">
+        <label>タイトル</label><input id="pTitle" maxlength="80">
+        <label>写真（1枚・任意）</label>
+        <input id="pFile" type="file" accept="image/*" onchange="upload(this)">
+        <input type="hidden" id="pImage">
+        <div id="pImgPrev"></div>
+        <div class="row" id="pImgDel" style="margin-top:6px"></div>
+        <label>本文</label><textarea id="pBody"></textarea>
+        <div class="hint">改行はそのまま反映されます。URLは自動でリンクになります。</div>
+        <label class="check"><input id="pPub" type="checkbox" checked> サイトに公開する</label>
+        <div class="row">
+          <button class="main" onclick="savePost()">保存</button>
+          <button class="sub" onclick="resetPost()">新規に戻す</button>
+        </div>
+        <p class="msg" id="pMsg"></p>
+      </div>
+      <div class="card"><b>記事一覧</b><div id="pList"></div></div>
+    </div>
+
+    <!-- 動画 -->
+    <div id="pane-videos" class="hide">
+      <div class="card">
+        <b id="vTitleLabel">動画を追加</b>
+        <input type="hidden" id="vId">
+        <label>動画のURL</label>
+        <input id="vUrl" placeholder="InstagramのリールやYouTubeのURLを貼り付け">
+        <div class="hint">Instagram：リールの「…」→「リンクをコピー」／YouTube：共有 → コピー</div>
+        <label>タイトル</label><input id="vTitle" maxlength="60" placeholder="例：アウトサイドで運ぶドリブルのコツ">
+        <label>カテゴリ</label>
+        <input id="vCat" list="vCats" placeholder="例：ドリブル／シュート／パス／リフティング">
+        <datalist id="vCats"></datalist>
+        <label>ひとこと解説（任意）</label><textarea id="vNote" style="min-height:90px"></textarea>
+        <label>日付</label><input id="vDate" type="date">
+        <label class="check"><input id="vPub" type="checkbox" checked> サイトに公開する</label>
+        <div class="row">
+          <button class="main" onclick="saveVideo()">保存</button>
+          <button class="sub" onclick="resetVideo()">新規に戻す</button>
+        </div>
+        <p class="msg" id="vMsg"></p>
+      </div>
+      <div class="card"><b>動画一覧</b><div id="vList"></div></div>
+    </div>
+
+    <p class="hint" style="text-align:center">保存した内容はサイトに最大5分ほどで反映されます。</p>
+  </div>
+</div>
+
+<script>
+let PASS = "", DATA = { posts: [], videos: [] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+
+function call(fn, ...args) {
+  return new Promise((ok, ng) => google.script.run.withSuccessHandler(ok).withFailureHandler(ng)[fn](PASS, ...args));
+}
+
+function login() {
+  PASS = $("pass").value;
+  call("adminLogin").then(d => {
+    DATA = d;
+    $("login").classList.add("hide"); $("app").classList.remove("hide");
+    renderPosts(); renderVideos(); resetPost(); resetVideo();
+  }).catch(e => $("loginMsg").textContent = e.message);
+}
+
+function tab(t) {
+  ["posts","videos"].forEach(x => {
+    $("pane-"+x).classList.toggle("hide", x !== t);
+    $("tab-"+x).classList.toggle("on", x === t);
+  });
+}
+
+function listHtml(items, type, sub) {
+  if (!items.length) return "<p><small>まだありません</small></p>";
+  return items.map(n => `
+    <div class="item">
+      <div><small>${esc(n.date)}　${esc(sub(n))}</small><span class="badge ${n.published ? "on" : ""}">${n.published ? "公開中" : "非公開"}</span><br>${esc(n.title)}</div>
+      <div style="flex:none">
+        <button class="sub" onclick="edit('${type}','${esc(n.id)}')">編集</button>
+        <button class="del" onclick="del('${type}','${esc(n.id)}')">削除</button>
+      </div>
+    </div>`).join("");
+}
+function renderPosts() { $("pList").innerHTML = listHtml(DATA.posts, "posts", n => n.kind); }
+function renderVideos() {
+  $("vList").innerHTML = listHtml(DATA.videos, "videos", n => n.category);
+  $("vCats").innerHTML = [...new Set(DATA.videos.map(v => v.category).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join("");
+}
+
+/* ----- 記事 ----- */
+function setImage(url) {
+  $("pImage").value = url || "";
+  $("pImgPrev").innerHTML = url ? `<img src="${esc(url)}">` : "";
+  $("pImgDel").innerHTML = url ? `<button class="sub" onclick="setImage('')">写真を外す</button>` : "";
+}
+function resetPost() {
+  $("pId").value = ""; $("pKind").value = "ブログ"; $("pDate").value = today(); $("pTitle").value = "";
+  $("pBody").value = ""; $("pPub").checked = true; $("pFile").value = ""; setImage("");
+  $("pTitleLabel").textContent = "記事を書く";
+}
+function savePost() {
+  if (!$("pTitle").value.trim()) { $("pMsg").textContent = "タイトルを入力してください"; return; }
+  $("pMsg").textContent = "保存中…";
+  call("adminSave", "posts", { id:$("pId").value, date:$("pDate").value, kind:$("pKind").value, title:$("pTitle").value.trim(),
+       body:$("pBody").value, image:$("pImage").value, published:$("pPub").checked })
+    .then(list => { DATA.posts = list; renderPosts(); resetPost(); $("pMsg").textContent = "保存しました"; })
+    .catch(e => $("pMsg").textContent = e.message);
+}
+
+// 写真は端末側で長辺1600pxに縮小してからアップロード
+function upload(input) {
+  const file = input.files[0]; if (!file) return;
+  $("pMsg").textContent = "写真をアップロード中…";
+  const reader = new FileReader();
+  reader.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(im.width, im.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      const b64 = c.toDataURL("image/jpeg", 0.82).split(",")[1];
+      call("adminUpload", b64, file.name.replace(/\.[^.]+$/, "") + ".jpg")
+        .then(url => { setImage(url); $("pMsg").textContent = "写真をアップロードしました（保存ボタンで確定）"; })
+        .catch(e => $("pMsg").textContent = e.message);
+    };
+    im.onerror = () => $("pMsg").textContent = "この画像形式は読み込めませんでした（JPEG/PNGでお試しください）";
+    im.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ----- 動画 ----- */
+function resetVideo() {
+  $("vId").value = ""; $("vUrl").value = ""; $("vTitle").value = ""; $("vCat").value = "";
+  $("vNote").value = ""; $("vDate").value = today(); $("vPub").checked = true;
+  $("vTitleLabel").textContent = "動画を追加";
+}
+function saveVideo() {
+  const url = $("vUrl").value.trim();
+  if (!/instagram\.com\/(?:[^\/]+\/)?(reel|reels|p|tv)\/|youtube\.com|youtu\.be/.test(url)) { $("vMsg").textContent = "InstagramかYouTubeのURLを貼ってください"; return; }
+  if (!$("vTitle").value.trim()) { $("vMsg").textContent = "タイトルを入力してください"; return; }
+  $("vMsg").textContent = "保存中…";
+  call("adminSave", "videos", { id:$("vId").value, date:$("vDate").value, title:$("vTitle").value.trim(), url:url.split("?")[0].includes("youtube.com/watch") ? url : url.split("?")[0],
+       category:$("vCat").value.trim(), note:$("vNote").value, published:$("vPub").checked })
+    .then(list => { DATA.videos = list; renderVideos(); resetVideo(); $("vMsg").textContent = "保存しました"; })
+    .catch(e => $("vMsg").textContent = e.message);
+}
+
+/* ----- 共通 ----- */
+function edit(type, id) {
+  const n = DATA[type].find(x => x.id === id); if (!n) return;
+  if (type === "posts") {
+    $("pId").value = n.id; $("pKind").value = n.kind || "ブログ"; $("pDate").value = n.date; $("pTitle").value = n.title;
+    $("pBody").value = n.body; $("pPub").checked = n.published; setImage(n.image); $("pTitleLabel").textContent = "記事を編集";
+  } else {
+    $("vId").value = n.id; $("vUrl").value = n.url; $("vTitle").value = n.title; $("vCat").value = n.category;
+    $("vNote").value = n.note; $("vDate").value = n.date; $("vPub").checked = n.published; $("vTitleLabel").textContent = "動画を編集";
+  }
+  window.scrollTo(0, 0);
+}
+function del(type, id) {
+  if (!confirm("削除しますか？（元に戻せません）")) return;
+  call("adminDelete", type, id).then(list => { DATA[type] = list; type === "posts" ? renderPosts() : renderVideos(); })
+    .catch(e => alert(e.message));
+}
+</script>
+</body>
+</html>

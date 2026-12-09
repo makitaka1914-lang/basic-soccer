@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ワンポイント解説動画｜BASICサッカースクール</title>
+<meta name="description" content="BASICサッカースクールのコーチによる、サッカーのワンポイント解説動画集。">
+<link rel="icon" href="images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="page-hero"><div class="wrap">
+    <div class="sec-en">One Point</div>
+    <h1>ワンポイント解説動画</h1>
+    <p>コーチが短い動画で技術のコツを解説。おうちでの自主練習にどうぞ。</p>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <div class="videos" id="videoGrid"><p class="empty">読み込み中…</p></div>
+  </div></section>
+</main>
+
+<script src="common.js"></script>
+<script>
+loadData().then(d => {
+  const videos = d.videos;
+  const cats = ["すべて", ...new Set(videos.map(v => v.category).filter(Boolean))];
+  const grid = document.getElementById("videoGrid"), tabs = document.getElementById("tabs");
+  const show = cat => {
+    const list = cat === "すべて" ? videos : videos.filter(v => v.category === cat);
+    grid.innerHTML = list.length ? list.map(videoCard).join("") : '<p class="empty">動画はまだありません</p>';
+    tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c === cat));
+    history.replaceState(null, "", cat === "すべて" ? "videos.html" : "?cat=" + encodeURIComponent(cat));
+  };
+  if (cats.length > 2) {
+    tabs.innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+    tabs.querySelectorAll("button").forEach(b => b.onclick = () => show(b.dataset.c));
+  }
+  const q = new URLSearchParams(location.search).get("cat");
+  show(cats.includes(q) ? q : "すべて");
+});
+</script>
+</body>
+</html>
