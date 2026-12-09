@@ -20,7 +20,7 @@
 - blog.html … ブログ・お知らせ一覧／`?id=` で記事ページ
 - style.css … 共通デザイン。冒頭の CSS 変数で配色
 - common.js … 設定（GAS_URL・TEL・INSTAGRAM）、STAFF、VOICES、FAQ、SPONSORS、SAMPLE、共通処理（ヘッダー・フッター・データ読み込み・埋め込み）
-- CNAME … basic-soccer.com
+- CNAME … basic-soccer.com（まだ作っていない。DNS 切り替え時に追加する。先に置くと github.io での試験公開ができない）
 - images/ … 写真（logo.png, hero.jpg, hero.mp4, about.png, reason1-3.jpg, coach1-3.jpg, g1-4.jpg, sp*.png）
 - gas/Code.gs, gas/Admin.html … Apps Script（GitHub Pages には不要。clasp で管理予定）
 - README.md … 公開手順（STEP1〜6）
@@ -45,7 +45,8 @@
 - [x] サイト一式・管理システムのコード作成
 - [ ] 写真・文章の差し替え
 - [ ] Apps Script をデプロイし GAS_URL を common.js に設定
-- [ ] GitHub リポジトリ作成・Pages で試験公開
+- [x] GitHub リポジトリ作成（https://github.com/makitaka1914-lang/basic-soccer 、公開、ブランチ main）
+- [ ] GitHub Pages で試験公開
 - [ ] DNS 切り替え・HTTPS 有効化
 - [ ] 旧 WordPress サーバー解約（1〜2週間様子を見てから）
 
