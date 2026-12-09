@@ -538,34 +538,6 @@ a.plogo:hover{background:var(--off)}
 .pd-links{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:800px){.pd-sec{grid-template-columns:1fr}}
 
-/* パートナー募集：掲載イメージ */
-.merits{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--black);border-left:1px solid var(--line)}
-.merits li{padding:26px 22px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);counter-increment:m}
-.merits{counter-reset:m}
-.merits li::before{content:counter(m,decimal-leading-zero);font-family:var(--num);font-weight:700;font-size:40px;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--navy);display:block;margin-bottom:14px}
-.merits h3{font-size:17px;font-weight:900;line-height:1.5}
-.merits p{font-size:14px;color:var(--mid);margin-top:6px}
-@media(max-width:900px){.merits{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.merits{grid-template-columns:1fr}}
-.mock-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.mock{background:#fff;color:var(--black)}
-.mock-scr{position:relative;aspect-ratio:3/4;background:var(--off);overflow:hidden;border:1px solid rgba(255,255,255,.2)}
-.mock-scr i{position:absolute;left:8%;right:8%;background:#D8DAD6;display:block}
-.mock-scr .hl{background:var(--teal);outline:3px solid var(--teal);outline-offset:3px;animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.55}}
-.mock-scr .dk{background:var(--black)}
-.mock-tx{padding:18px 20px 22px}
-.mock-tx h3{font-size:16px;font-weight:900}
-.mock-tx p{font-size:13px;color:var(--mid);margin-top:4px}
-@media(max-width:900px){.mock-wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.mock-wrap{grid-template-columns:1fr}.mock-scr{aspect-ratio:16/10}}
-.ptypes{border-top:2px solid #fff}
-.ptypes li{display:grid;grid-template-columns:5fr 7fr;gap:24px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:baseline}
-.ptypes .en{font-family:var(--cond);font-weight:800;font-size:clamp(24px,3vw,38px);line-height:1}
-.ptypes .en small{display:block;font-family:var(--jp);font-size:13px;font-weight:500;color:var(--teal);margin-top:8px}
-.ptypes p{color:rgba(255,255,255,.72);font-size:15px}
-@media(max-width:700px){.ptypes li{grid-template-columns:1fr;gap:8px}}
-
 /* ================================================================
    FAQ
    ================================================================ */
@@ -765,7 +737,7 @@ a.plogo:hover{background:var(--off)}
 .trial-grid .sh{margin-bottom:28px}
 .dark .big-tel small{color:rgba(255,255,255,.6)}
 .dark .big-tel{border-bottom-color:rgba(255,255,255,.14)}
-ol.flow,ol.merits,ol.feat{list-style:none}
+ol.flow,ol.feat{list-style:none}
 .hero h1.h-long{font-size:clamp(56px,9.6vw,150px)}
 @media(max-width:767px){.hero h1.h-long{font-size:min(15.5vw,84px)}}
 .pd-sec .lbl .n{display:block}

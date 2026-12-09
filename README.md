@@ -10,7 +10,7 @@
 | コーチ | coaches.html / coach.html?id= | 一覧・個別プロフィール |
 | FOOTBALL LAB | lab.html | ワンポイント動画（絞り込み・検索・詳細） |
 | ニュース | news.html | 記事一覧・記事ページ |
-| パートナー | partners.html / partner.html?id= / partnership.html | 一覧・企業ページ・パートナー募集 |
+| パートナー | partners.html / partner.html?id= | 一覧・企業ページ |
 | 無料体験・お問い合わせ | trial.html / contact.html | フォーム（Apps Script で受付）・プライバシーポリシー |
 
 ## ファイル構成

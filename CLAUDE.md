@@ -18,7 +18,7 @@
 - index.html … トップ（ヒーロー／パートナー／QUICK INFORMATION／ニュース／PHILOSOPHY／BASIC METHOD／WHY BASIC／コーチ／保護者の声※／FOOTBALL LAB※／料金／パートナー／FAQ／CTA）※データがある時だけ表示
 - about.html（BASICについて）, school.html（スクール案内・料金・流れ・FAQ）, coaches.html + coach.html?id=（コーチ）
 - lab.html（ワンポイント動画一覧・?id= で詳細）, news.html（ニュース一覧・?id= で記事）※GASのデータ
-- partners.html（パートナー一覧・絞り込み）, partner.html?id=（企業ページ）, partnership.html（パートナー募集）
+- partners.html（パートナー一覧・絞り込み）, partner.html?id=（企業ページ）
 - trial.html（無料体験＋フォーム）, contact.html（お問い合わせ＋プライバシーポリシー）
 - staff.html / videos.html / blog.html … 旧URL。新ページへ転送するだけ
 - style.css … デザインシステム。冒頭の CSS 変数（モノトーン＋エンブレム由来の紺 #062750・ミント #5ED2C9）
