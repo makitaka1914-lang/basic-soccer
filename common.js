@@ -102,19 +102,30 @@ const FAQ = [
 //   空欄のあいだは区分なしの「PARTNERS」として、同じ大きさで表示します（勝手にランク付けしない）。
 // kind："company"（企業・店舗。個別ページあり）／"person"（個人サポーター）
 // 以下の項目は空欄なら非表示：industry（業種）area（エリア）catch about message services benefits address hours tel sns photo
+// about（企業紹介）は各社の公式サイト・公式Instagramの掲載内容より（2026-12-11 確認。KJ HOUSE はサイトに接続できず未記入。大聖は代表からの紹介文より）
 const PARTNERS = [
-  { id: "start", name: "株式会社スタート", logo: "images/sp1.png", url: "https://hokkaido-start.com/", kind: "company", tier: "", industry: "", area: "" },
-  { id: "signal", name: "株式会社SIGNAL", logo: "images/sp2.png", url: "https://www.sapporo-signal.com/", kind: "company", tier: "", industry: "", area: "" },
+  { id: "start", name: "株式会社スタート", logo: "images/sp1.png", url: "https://hokkaido-start.com/", kind: "company", tier: "", industry: "不動産・居住支援", area: "札幌市",
+    about: "札幌市を中心に、連帯保証人・保証会社の審査不要で入居できる賃貸物件を取り扱っています。北海道知事指定の住宅確保要配慮者居住支援法人として、住まいの確保が難しい方の入居支援や生活保護の申請サポート、就労支援・介護支援にも取り組んでいます。" },
+  { id: "signal", name: "株式会社SIGNAL", logo: "images/sp2.png", url: "https://www.sapporo-signal.com/", kind: "company", tier: "", industry: "訪問看護・グループホーム", area: "札幌市中央区",
+    about: "札幌市を中心に、訪問看護事業「CoCoA看護ステーション」と「グループホームCaCaO」を運営しています。医療の現場で求められる「ヒューマンケア」を大切に、利用者様やご家族の声に耳を傾けた看護・介護サービスの提供に努めています。" },
   { id: "pivo", name: "フッチ・スポーツパーク pivo", logo: "images/sp3.png", url: "https://fsp-pivo.com/", kind: "company", tier: "", industry: "スポーツ施設", area: "札幌市白石区",
-    about: "BASICサッカースクールの活動会場です。" },
+    about: "札幌市白石区北郷にあるフットサル場です（運営：合同会社JBSスポーツ）。38m×18mのメインコートと20m×10mのサブコートを備え、キッズスクールや個サル、親子フットサルなどのイベントも開催しています。BASICサッカースクールの活動会場です。" },
   { id: "kjhouse", name: "KJ HOUSEパートナーズ合同会社", logo: "images/sp4.png", url: "https://kj-house-ptn.com/", kind: "company", tier: "", industry: "", area: "" },
   { id: "ray", name: "合同会社RAY", logo: "images/sp5.jpg", url: "", kind: "company", tier: "", industry: "", area: "" },
-  { id: "kumagai", name: "合同会社熊谷プランニング", logo: "images/sp6.jpg", url: "https://kumanoko2024.com/", kind: "company", tier: "", industry: "", area: "" },
-  { id: "aquaclara", name: "アクアクララ北海道", logo: "images/sp7.jpg", url: "https://hokkaido.aquaclara-web.jp/", kind: "company", tier: "", industry: "ウォーターサーバー", area: "" },
-  { id: "sportec", name: "プロショップ スポテック", logo: "images/sp8.png", url: "https://shop.sportec.jp/", kind: "company", tier: "", industry: "スポーツ用品店", area: "" },
+  { id: "kumagai", name: "合同会社熊谷プランニング", logo: "images/sp6.jpg", url: "https://kumanoko2024.com/", kind: "company", tier: "", industry: "障がい者グループホーム", area: "札幌市",
+    about: "札幌市豊平区で、軽度の知的障がい・精神障がいをお持ちの方向けのグループホーム「くまのこ」を運営しています（2024年9月開設）。利用者さんを「我が子のように大切にする」という想いから名付けられました。" },
+  { id: "aquaclara", name: "アクアクララ北海道", logo: "images/sp7.jpg", url: "https://hokkaido.aquaclara-web.jp/", kind: "company", tier: "", industry: "ウォーターサーバー", area: "札幌市白石区",
+    about: "アクアクララ北海道（株式会社アクアクララレモン北海道支店）は、札幌市・石狩市を中心に、ウォーターサーバーのレンタルとおいしいお水の宅配サービスを展開しています。" },
+  { id: "sportec", name: "プロショップ スポテック", logo: "images/sp8.png", url: "https://shop.sportec.jp/", kind: "company", tier: "", industry: "スポーツ用品店", area: "",
+    about: "アウトドア・レジャー用品やスポーツ用品を取り扱うショップです。オンラインショップ「SPORTEC.JP」も運営しています。" },
   { id: "suzuki", name: "美園すずき整骨院", logo: "images/sp9.png", url: "", kind: "company", tier: "", industry: "整骨院・ボディケア", area: "" },
-  { id: "misono", name: "みその こどもとおとな整骨院", logo: "images/sp10.jpg", url: "", kind: "company", tier: "", industry: "整骨院・ボディケア", area: "",
+  { id: "misono", name: "みその こどもとおとな整骨院", logo: "images/sp10.jpg", url: "", kind: "company", tier: "", industry: "整骨院", area: "札幌市豊平区",
+    about: "札幌市豊平区美園にある、球技に特化した整骨院です。スポーツのケガや障害に対応し、こどもからプロ選手まで、年代を問わずケガからの復帰をサポートしています。",
     sns: { instagram: "https://www.instagram.com/misono.kodomo.otona0101/" } },
+  { id: "taisei", name: "株式会社大聖", logo: "images/sp13.jpg", url: "", kind: "company", tier: "", industry: "建設関連", area: "札幌市",
+    about: "札幌市を拠点に建設関連の事業を手がけ、地域を支える企業として活動しています。" },
+  { id: "housevalue", name: "ハウスバリュー株式会社", logo: "images/sp14.jpg", url: "https://housevalue.jp/", kind: "company", tier: "", industry: "不動産（お部屋探し）", area: "札幌市",
+    about: "お部屋探しサービス「HOUSE VALUE（ハウスバリュー）」を運営する、北海道知事免許の不動産会社です。仲介手数料0円で、札幌市内全エリアの賃貸物件を紹介しています。24時間の無料相談にも対応しています。" },
   { id: "makita", name: "牧田 隆史 様", logo: "images/sp11.jpg", kind: "person" },
   { id: "kazukawa", name: "数川 直哉 様", logo: "images/sp12.jpg", kind: "person" }
 ];

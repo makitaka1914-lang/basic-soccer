@@ -508,7 +508,8 @@ a.plogo:hover{background:var(--off)}
 .tag{font-size:11px;font-weight:700;padding:2px 10px;border:1px solid var(--line);color:var(--mid);letter-spacing:.04em}
 .tag.tier{border-color:var(--navy);color:#fff;background:var(--navy);font-family:var(--cond);letter-spacing:.14em;margin:0}
 .pc h3{font-size:18px;font-weight:900;line-height:1.5}
-.pc p{font-size:14px;color:var(--mid);margin-top:6px}
+.pc p{font-size:14px;color:var(--mid);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc p.go{display:flex;-webkit-line-clamp:none;overflow:visible}
 .pc .go{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:10px;font-family:var(--cond);font-weight:700;letter-spacing:.16em;font-size:13px}
 .pc:hover .arw{transform:translateX(6px)}
 @media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr}}
