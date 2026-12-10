@@ -15,17 +15,17 @@
 
 ## ファイル構成
 2026-12 にブランドから全面リニューアル（コンセプト：BEYOND THE BASIC. / MORE THAN A FOOTBALL SCHOOL.）
-- index.html … トップ（ヒーロー／パートナー／QUICK INFORMATION／ニュース／PHILOSOPHY／BASIC METHOD／WHY BASIC／コーチ／保護者の声※／FOOTBALL LAB※／料金／パートナー／FAQ／CTA）※データがある時だけ表示
+- index.html … トップ（ヒーロー／パートナー／QUICK INFORMATION／ニュース※／PHILOSOPHY／WHY BASIC／コーチ／保護者の声※／FOOTBALL LAB※／FAQ（4問）／CTA）※データがある時だけ表示。BASIC METHOD・料金・パートナー区分は ABOUT／SCHOOL／PARTNERS に任せて、2026-12-11 にトップから削った
 - about.html（BASICについて・最後に GALLERY＝common.js の GALLERY）, school.html（スクール案内・料金・流れ・FAQ）, coaches.html + coach.html?id=（コーチ）
 - lab.html（ワンポイント動画一覧・?id= で詳細。管理画面の動画＋common.js の VIDEOS を合わせて表示）, news.html（ニュース一覧・?id= で記事）※GASのデータ
-- partners.html（パートナー一覧・絞り込み）, partner.html?id=（企業ページ）
+- partners.html（パートナー一覧。10社なので絞り込みは無し）, partner.html?id=（企業ページ）
 - trial.html（無料体験＋フォーム）, contact.html（お問い合わせ＋プライバシーポリシー）
 - staff.html / videos.html / blog.html … 旧URL。新ページへ転送するだけ
 - style.css … デザインシステム。冒頭の CSS 変数（モノトーン＋エンブレム由来の紺 #062750・ミント #5ED2C9）
 - common.js … ★データはここ：CONFIG, SCHOOL, STAFF, VOICES, FAQ, PARTNERS（tier/industry/area 等。空欄は非表示）, TIERS, CONTENT_SPONSORS, METHOD, WHY, FLOW。共通処理（ヘッダー・全画面メニュー・スマホ下部ナビ・フッター・フォーム・アニメーション）
 - 方針：未確認の情報は空欄のまま＝サイトに出さない。スポンサー区分（tier）は契約が決まるまで空欄（勝手にランク付けしない）
 - CNAME … basic-soccer.com（まだ作っていない。DNS 切り替え時に追加する。先に置くと github.io での試験公開ができない）
-- images/ … emblem.png（エンブレム透過PNG・元画像227px）, hero.jpg（トップ・OGP）, about.jpg（代表）, coach1-3.jpg, sp*.(png|jpg)（パートナーロゴ）, photos/p01〜（練習風景。牧田さん提供。EXIF削除・長辺1600px・品質72で保存）
+- images/ … lab/（FOOTBALL LAB の表紙画像。Instagram の投稿から保存）, emblem.png（エンブレム透過PNG・元画像227px）, hero.jpg（トップ・OGP）, about.jpg（代表）, coach1-3.jpg, sp*.(png|jpg)（パートナーロゴ）, photos/p01〜（練習風景。牧田さん提供。EXIF削除・長辺1600px・品質72で保存）
 - gas/Code.gs, gas/Admin.html, gas/appsscript.json … Apps Script（clasp で管理。.clasp.json がプロジェクトの紐づけ）
   - 更新：`clasp push` → `clasp update-deployment AKfycbwQGG8kIn990y5hIc6lFyWdqZAcRLKtd8D4QgFhlRefjw38bh1Zj6ZvrMXY7Pz8DQhKVg`（URL は変わらない）
   - PowerShell では実行ポリシーで `clasp` が動かないので `clasp.cmd` を使う
