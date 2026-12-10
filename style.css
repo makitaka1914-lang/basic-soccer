@@ -748,3 +748,9 @@ ol.flow,ol.feat{list-style:none}
 .brand-mark img{object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .gf-main .brand-mark{width:72px;height:70px}
 @media(max-width:767px){.brand-mark{width:42px;height:41px}}
+
+/* ABOUT：活動の様子（ギャラリー） */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(160px,22vw,320px);gap:clamp(8px,1.2vw,16px)}
+.gal figure{margin:0}
+.gal .wide{grid-column:span 2;grid-row:span 2}
+@media(max-width:767px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.gal figure{aspect-ratio:1}.gal .wide{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2}}

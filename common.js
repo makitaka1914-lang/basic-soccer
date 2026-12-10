@@ -41,19 +41,19 @@ const SCHOOL = {
 // en：ローマ字表記（本人確認後に入力） message・license など空欄は非表示
 const STAFF = [
   {
-    id: "sato", name: "佐藤 玲那也", en: "", kana: "", role: "代表", roleEn: "REPRESENTATIVE",
+    id: "sato", name: "佐藤 玲那也", en: "RENAYA SATO", kana: "", role: "代表", roleEn: "REPRESENTATIVE",
     photo: "images/coach1.jpg", pos: "50% 30%",
     message: "", philosophy: "", specialty: [], coaching: [], license: [],
     career: ["アンフィニ（全国出場）", "旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "札幌大学（全国大会出場）", "MIOびわこ滋賀（現：JFLレイラック滋賀）"]
   },
   {
-    id: "utsumi", name: "内海 三矢", en: "", kana: "", role: "コーチ", roleEn: "COACH",
+    id: "utsumi", name: "内海 三矢", en: "MITSUYA UCHIUMI", kana: "", role: "コーチ", roleEn: "COACH",
     photo: "images/coach2.jpg", pos: "45% 20%",
     message: "", philosophy: "", specialty: [], coaching: [], license: [],
     career: ["旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "金沢星稜大学（全国大会出場）"]
   },
   {
-    id: "ishiguro", name: "石黒 尚", en: "", kana: "", role: "コーチ", roleEn: "COACH",
+    id: "ishiguro", name: "石黒 尚", en: "NAO ISHIGURO", kana: "", role: "コーチ", roleEn: "COACH",
     photo: "images/coach3.jpg", pos: "60% 20%",
     message: "", philosophy: "", specialty: [], coaching: [], license: [],
     career: ["コンサドーレ札幌U-15（全国出場）", "東海大札幌高校", "札幌大学（全国大会出場）", "小中高大：北海道選抜"]
@@ -72,8 +72,9 @@ const FAQ = [
   { q: "無料体験はできますか？", a: "はい。初回の体験は無料です。このサイトの無料体験フォーム、またはお電話でお申し込みください。" },
   { q: "費用はどのくらいかかりますか？", a: "月謝6,000円（水曜日が5回ある月は6,500円）です。入会金・年会費はかかりません。1回2,000円の単発参加もできます。" },
   { q: "兄弟で通うと割引はありますか？", a: "兄弟姉妹割引があります。詳しくはお問い合わせください。" },
-  { q: "入会方法を教えてください。", a: "まずは無料体験にお申し込みください。担当より折り返しご連絡します。入会後の月謝は、最初のレッスン日に現金でお支払いください。" }
-  // 確認できたら追加：他チームとの掛け持ち／持ち物／保護者の当番／雨天時の対応 など
+  { q: "入会方法を教えてください。", a: "まずは無料体験にお申し込みください。担当より折り返しご連絡します。入会後の月謝は、最初のレッスン日に現金でお支払いください。" },
+  { q: "雨や雪の日も練習はありますか？", a: "練習は屋内の施設（フッチ・スポーツパーク pivo）で行うので、天気の心配はいりません。" }
+  // 確認できたら追加：他チームとの掛け持ち／持ち物／保護者の当番 など
 ];
 
 /* ---------- パートナー ---------- */
@@ -114,6 +115,19 @@ const CONTENT_SPONSORS = {
   news: null   // ニュース
 };
 
+/* ---------- 活動の様子（ABOUTページのギャラリー。images/photos/ に入れた写真を並べる順に） ---------- */
+const GALLERY = [
+  { src: "images/photos/p18.jpg", alt: "スクール生とコーチの集合写真", wide: true },
+  { src: "images/photos/p16.jpg", alt: "笑顔でボールを追いかける子ども" },
+  { src: "images/photos/p01.jpg", alt: "試合中、ベンチで試合を見つめる子どもたち" },
+  { src: "images/photos/p12.jpg", alt: "ボールを足元に置いて笑う子ども" },
+  { src: "images/photos/p04.jpg", alt: "体育館でボールを使ったウォーミングアップ" },
+  { src: "images/photos/p09.jpg", alt: "コーンの間をドリブルする練習" },
+  { src: "images/photos/p13.jpg", alt: "ボールに足をのせて練習を待つ選手" },
+  { src: "images/photos/p19.jpg", alt: "練習後の集合写真" },
+  { src: "images/photos/p20.jpg", alt: "練習後の集合写真" }
+];
+
 /* ---------- ニュースのカテゴリ（管理画面の「種別」→ 英字表記） ---------- */
 const NEWS_CATS = {
   "お知らせ": "INFORMATION", "ブログ": "STORIES", "活動レポート": "REPORT", "トレーニング": "TRAINING",
@@ -122,9 +136,9 @@ const NEWS_CATS = {
 
 /* ---------- 育成メソッド・選ばれる理由・入会の流れ（現サイトの掲載内容にもとづく） ---------- */
 const METHOD = [
-  { en: "THINK", jp: "発想力", text: "自由な発想でプレーを生み出す力を育てます。", photo: "images/hero.jpg", alt: "コーチの話を聞く子どもたち" },
-  { en: "DECIDE", jp: "判断力", text: "答えを押しつけず、試合の中で自分で考えてプレーを選ぶ力を伸ばします。", photo: "images/coach2.jpg", alt: "試合でプレーするコーチ 内海 三矢" },
-  { en: "PLAY", jp: "技術力", text: "イメージをプレーで表現するための、ボールコントロールの基礎を身につけます。個々のレベルに応じたレッスンで、一人ひとりの技術を伸ばします。", photo: "images/coach1.jpg", alt: "ボールを蹴る代表 佐藤 玲那也" }
+  { en: "THINK", jp: "発想力", text: "自由な発想でプレーを生み出す力を育てます。", photo: "images/photos/p03.jpg", alt: "作戦ボードを使ってコーチの説明を聞く子どもたち" },
+  { en: "DECIDE", jp: "判断力", text: "答えを押しつけず、試合の中で自分で考えてプレーを選ぶ力を伸ばします。", photo: "images/photos/p15.jpg", alt: "ボールを奪い合うゲーム形式の練習" },
+  { en: "PLAY", jp: "技術力", text: "イメージをプレーで表現するための、ボールコントロールの基礎を身につけます。個々のレベルに応じたレッスンで、一人ひとりの技術を伸ばします。", photo: "images/photos/p10.jpg", alt: "ボールコントロールの練習" }
 ];
 const WHY = [
   { t: "全国大会を経験したコーチ陣", d: "高校・大学の全国大会で活躍した選手や、JFL（日本フットボールリーグ）の元選手が在籍。選手として身につけた知見と技術を、惜しみなく伝えます。" },
@@ -242,7 +256,7 @@ function tiersHTML() {
 
 // ページ末尾の体験CTA
 function ctaBand(l1 = "START YOUR", l2 = "JOURNEY.", jp = "最初の一歩を、BASICで。") {
-  return `<section class="fcta pitch-draw">${PITCH}<div class="ph"><img src="images/hero.jpg" alt="" loading="lazy"></div>
+  return `<section class="fcta pitch-draw">${PITCH}<div class="ph"><img src="images/photos/p08.jpg" alt="" loading="lazy"></div>
     <div class="wrap"><h2 class="rv"><span>${l1}</span><span>${l2}</span></h2><p class="jp rv">${jp}</p>
     <div class="btns rv">${btn("trial.html", "無料体験に申し込む")}${btn("contact.html", "お問い合わせ", "btn-line")}</div></div></section>`;
 }
