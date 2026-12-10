@@ -17,7 +17,7 @@
 2026-12 にブランドから全面リニューアル（コンセプト：BEYOND THE BASIC. / MORE THAN A FOOTBALL SCHOOL.）
 - index.html … トップ（ヒーロー／パートナー／QUICK INFORMATION／ニュース／PHILOSOPHY／BASIC METHOD／WHY BASIC／コーチ／保護者の声※／FOOTBALL LAB※／料金／パートナー／FAQ／CTA）※データがある時だけ表示
 - about.html（BASICについて・最後に GALLERY＝common.js の GALLERY）, school.html（スクール案内・料金・流れ・FAQ）, coaches.html + coach.html?id=（コーチ）
-- lab.html（ワンポイント動画一覧・?id= で詳細）, news.html（ニュース一覧・?id= で記事）※GASのデータ
+- lab.html（ワンポイント動画一覧・?id= で詳細。管理画面の動画＋common.js の VIDEOS を合わせて表示）, news.html（ニュース一覧・?id= で記事）※GASのデータ
 - partners.html（パートナー一覧・絞り込み）, partner.html?id=（企業ページ）
 - trial.html（無料体験＋フォーム）, contact.html（お問い合わせ＋プライバシーポリシー）
 - staff.html / videos.html / blog.html … 旧URL。新ページへ転送するだけ
@@ -41,6 +41,7 @@
 - 料金：初回体験無料、入会金・年会費無料、月謝6,000円（水曜5回の月は6,500円）、単発2,000円、兄弟料金あり（2人：合計10,000円／5回月11,000円、3人：13,000円／14,000円）、初回レッスン日に現金払い
 - 代表：佐藤 玲那也（RENAYA SATO）／コーチ：内海 三矢（MITSUYA UCHIUMI）、石黒 尚（NAO ISHIGURO）
 - 練習は屋内なので天候に左右されない
+- 佐藤・石黒は北海道フォルトゥナFC 所属の現役選手（公式サイト fortunafc.com/team/renaya-sato-2/ ・ nao-ishiguro-2/ 。背番号3・10）。クラブの写真は許可がないため使っていない
 - 事務所：札幌市西区八軒5条東4丁目1
 - 電話：080-5722-3706（代表：佐藤）
 - Instagram：https://www.instagram.com/basic.soccer.school/

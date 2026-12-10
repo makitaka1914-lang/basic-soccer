@@ -12,7 +12,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211b">
+<link rel="stylesheet" href="style.css?v=20261211d">
 </head>
 <body>
 <main id="main">
@@ -20,7 +20,7 @@
 <div id="detail"></div>
 </main>
 
-<script src="common.js?v=20261211b"></script>
+<script src="common.js?v=20261211d"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id");
 const i = Math.max(0, STAFF.findIndex(s => s.id === id)), s = STAFF[i];
@@ -34,11 +34,12 @@ $("#detail").outerHTML = `
     <p class="crumb"><a href="index.html">HOME</a><span><a href="coaches.html">COACHES</a></span><span>${esc(s.name)}</span></p>
     <p class="no">0${i + 1}</p>
     <p class="role">${esc(s.roleEn)}｜${esc(s.role)}</p>
-    <h1>${esc(s.name)}</h1>${s.en ? `<p class="enn">${esc(s.en)}</p>` : ""}${s.kana ? `<p class="enn">${esc(s.kana)}</p>` : ""}
+    <h1>${esc(s.name)}</h1>${s.en ? `<p class="enn">${esc(s.en)}</p>` : ""}${s.kana ? `<p class="enn">${esc(s.kana)}</p>` : ""}${s.now ? `<p class="now">${esc(s.now)}</p>` : ""}
   </div>
 </section>
 <section class="sec" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap narrow">
   ${has(s.message) ? sec("MESSAGE", "子どもたちへのメッセージ", `<p class="quote">${esc(s.message)}</p>`) : ""}
+  ${has(s.profile) ? sec("PROFILE", "プロフィール", `<dl class="dl">${s.profile.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`) : ""}
   ${has(s.career) ? sec("CAREER", "選手経歴", list(s.career)) : ""}
   ${has(s.coaching) ? sec("COACHING CAREER", "指導経歴", list(s.coaching)) : ""}
   ${has(s.license) ? sec("LICENSE", "保有資格", `<div class="chip-list">${s.license.map(l => `<span>${esc(l)}</span>`).join("")}</div>`) : ""}

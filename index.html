@@ -13,7 +13,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211b">
+<link rel="stylesheet" href="style.css?v=20261211d">
 <style>.home .gf-partners{display:none}</style>
 <script type="application/ld+json">
 {
@@ -204,7 +204,7 @@
 
 </main>
 
-<script src="common.js?v=20261211b"></script>
+<script src="common.js?v=20261211d"></script>
 <script>
 // 背景動画（設定があるときだけ）
 if (CONFIG.HERO_VIDEO) $("#heroMedia").insertAdjacentHTML("beforeend", `<video autoplay muted loop playsinline poster="images/hero.jpg" src="${esc(CONFIG.HERO_VIDEO)}"></video>`);
@@ -249,7 +249,7 @@ $("#roster").innerHTML = STAFF.map((s, i) => `
   <a class="rcard rv d${i}" href="coach.html?id=${s.id}">
     <div class="ph"><img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy" style="object-position:${s.pos || "50% 30%"}"></div>
     <span class="no">0${i + 1}</span>
-    <div class="tx"><p class="role">${esc(s.roleEn)}｜${esc(s.role)}</p><h3>${esc(s.name)}</h3>${s.en ? `<p class="enn">${esc(s.en)}</p>` : ""}
+    <div class="tx"><p class="role">${esc(s.roleEn)}｜${esc(s.role)}</p><h3>${esc(s.name)}</h3>${s.en ? `<p class="enn">${esc(s.en)}</p>` : ""}${s.now ? `<p class="now">${esc(s.now)}</p>` : ""}
       <p class="car">${s.career.slice(0, 3).map(esc).join("<br>")}</p><p class="go">PROFILE ${ARROW}</p></div></a>`).join("");
 
 // 09 VOICE
