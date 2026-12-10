@@ -12,7 +12,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261210c">
+<link rel="stylesheet" href="style.css?v=20261211b">
 </head>
 <body>
 <main id="main">
@@ -24,12 +24,14 @@
   </div>
 </section>
 
-<nav class="subnav" aria-label="ページ内メニュー"><div class="wrap"><a href="#target">対象</a><a href="#place">活動場所</a><a href="#schedule">日時・日程</a><a href="#fee">料金</a><a href="#flow">入会までの流れ</a><a href="#faq">よくある質問</a></div></nav>
+<nav class="subnav" aria-label="ページ内メニュー"><div class="wrap"><a href="#target">対象・クラス</a><a href="#place">活動場所</a><a href="#schedule">日時・日程</a><a href="#fee">料金</a><a href="#flow">入会までの流れ</a><a href="#faq">よくある質問</a></div></nav>
 
 <section class="sec" id="target">
   <div class="wrap guide">
     <div id="hTarget"></div>
     <div><dl class="dl" id="targetDl"></dl></div>
+  </div>
+  <div class="wrap"><div class="classes" id="classes"></div><div class="class-rule" id="classRule"></div>
   </div>
 </section>
 
@@ -45,7 +47,7 @@
   <div class="wrap">
     <div id="hSched"></div>
     <div class="sched">
-      <div class="sched-big"><p class="d">EVERY WEDNESDAY</p><p class="t">18:45<span>–</span>20:00</p><p class="s">毎週水曜日（月4〜5回）</p></div>
+      <div class="sched-big"><p class="d">EVERY WEDNESDAY</p><p class="t">18:45<span>–</span>21:00</p><p class="s">毎週水曜日（月4〜5回）<br>BASIC Future 18:45〜20:00／BASIC Elite 20:00〜21:00</p></div>
       <div class="week" aria-label="活動曜日">
         <div><small>月</small>MON</div><div><small>火</small>TUE</div><div class="on"><small>水 活動日</small>WED</div><div><small>木</small>THU</div><div><small>金</small>FRI</div><div><small>土</small>SAT</div><div><small>日</small>SUN</div>
       </div>
@@ -58,6 +60,7 @@
     <div id="hFee"></div>
     <div class="fees" id="fees"></div>
     <ul class="fee-notes" id="feeNotes"></ul>
+    <div id="siblings"></div>
     <div id="bring"></div>
   </div>
 </section>
@@ -73,7 +76,7 @@
 <div id="cta"></div>
 </main>
 
-<script src="common.js?v=20261210c"></script>
+<script src="common.js?v=20261211b"></script>
 <script>
 $("#hTarget").outerHTML = head("TARGET &amp; CLASS", "対象年齢・クラス");
 $("#hPlace").outerHTML = head("PLACE", "活動場所");
@@ -82,11 +85,18 @@ $("#hFee").outerHTML = head("PRICE", "料金");
 $("#hFlow").outerHTML = head("HOW TO JOIN", "入会までの流れ");
 $("#hFaq").outerHTML = head("FAQ", "よくある質問");
 $("#targetDl").innerHTML = `<div><dt>対象<small>TARGET</small></dt><dd>${esc(SCHOOL.target)}<small>サッカーが初めての子から、プロや強豪校進学を目指す子まで。個々のレベルに応じたレッスンをしています。</small></dd></div>`
-  + (has(SCHOOL.classes) ? `<div><dt>クラス<small>CLASS</small></dt><dd>${SCHOOL.classes.map(c => `${esc(c.name)}<small>${esc(c.target)}</small>`).join("")}</dd></div>` : "");
+  + (has(SCHOOL.classes) ? `<div><dt>クラス<small>CLASS</small></dt><dd>${SCHOOL.classes.map(c => `${esc(c.name)}<small>${esc(c.level)}・${esc(c.time)}</small>`).join("")}</dd></div>` : "");
+$("#classes").innerHTML = SCHOOL.classes.map((c, i) => `<article class="cls rv d${i}"><p class="cls-lv">${esc(c.level)}</p><h3>${esc(c.name)}</h3>
+  <p class="cls-t"><span>毎週水曜日</span>${esc(c.time)}</p><p class="cls-lead">${esc(c.lead)}</p><p>${esc(c.goal)}</p>
+  <p class="cls-fee">月謝 6,000円（月5回の月は6,500円）／単発 2,000円</p></article>`).join("");
+if (has(SCHOOL.classRule)) $("#classRule").innerHTML = `<div class="rv"><h3>クラス分けについて</h3><p>対象学年の目安はありますが、学年だけでクラスを決めるわけではありません。選手一人ひとりの</p>
+  <ul>${SCHOOL.classRule.map(r => `<li>${esc(r)}</li>`).join("")}</ul><p>をふまえてクラスを決定します。<strong>実力や成長に応じた飛び級制度もあります。</strong>年齢や学年にとらわれず、一人ひとりに合った環境で成長できるようサポートします。</p></div>`;
 $("#placeDl").innerHTML = `<div><dt>会場<small>VENUE</small></dt><dd>${esc(SCHOOL.venue)}<small>${esc(SCHOOL.venueArea)}</small></dd></div>`;
 $("#mapBtn").innerHTML = `<a class="btn btn-dark" href="${SCHOOL.mapUrl}" target="_blank" rel="noopener"><span>Googleマップで開く</span>${ARROW}</a>`;
 $("#fees").innerHTML = SCHOOL.fees.map(f => `<div class="fee ${f.free ? "free" : ""} ${f.main ? "main" : ""}"><p class="en">${f.en}</p><h3>${f.label}</h3><p class="price">${f.price}${f.unit ? `<small>${f.unit}</small>` : ""}</p><p class="note">${f.note}</p></div>`).join("");
 $("#feeNotes").innerHTML = SCHOOL.feeNotes.map(n => `<li>${esc(n)}</li>`).join("");
+if (has(SCHOOL.siblings)) $("#siblings").innerHTML = `<div class="mt-l"><h3 class="tier-h"><span class="en">SIBLINGS</span><span class="jp">兄弟料金（月謝の合計）</span></h3>
+  <table class="sib"><thead><tr><th></th><th>月4回の月</th><th>月5回の月</th></tr></thead><tbody>${SCHOOL.siblings.map(s => `<tr><th>${esc(s.n)}</th><td>${esc(s.m4)}<small>円</small></td><td>${esc(s.m5)}<small>円</small></td></tr>`).join("")}</tbody></table></div>`;
 if (has(SCHOOL.bring)) $("#bring").innerHTML = `<div class="mt-l"><h3 class="tier-h"><span class="en">ITEMS</span><span class="jp">持ち物</span></h3><ul class="career">${SCHOOL.bring.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>`;
 $("#flowList").innerHTML = FLOW.map(f => `<li class="rv"><h3>${f.t}</h3><p>${f.d}</p></li>`).join("");
 $("#flowBtns").innerHTML = btn("trial.html", "無料体験に申し込む") + (CONFIG.TEL ? `<a class="btn btn-line" href="tel:${esc(CONFIG.TEL)}"><span>電話で問い合わせる ${esc(CONFIG.TEL)}</span>${ARROW}</a>` : "");

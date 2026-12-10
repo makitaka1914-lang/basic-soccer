@@ -20,7 +20,7 @@ const SCHOOL = {
   target: "5歳前後〜小学6年生（男女）",
   day: "毎週水曜日",
   count: "月4〜5回",
-  time: "18:45〜20:00",
+  time: "18:45〜21:00（クラスにより異なります）",
   venue: "フッチ・スポーツパーク pivo",
   venueArea: "札幌市白石区北郷",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("フッチ・スポーツパーク pivo 札幌市白石区"),
@@ -29,12 +29,26 @@ const SCHOOL = {
   fees: [
     { label: "初回体験", en: "FREE TRIAL", price: "無料", note: "まずはお気軽にどうぞ", free: true },
     { label: "入会金・年会費", en: "ENTRY FEE", price: "0", unit: "円", note: "かかりません" },
-    { label: "月謝", en: "MONTHLY", price: "6,000", unit: "円", note: "水曜日が5回ある月は6,500円", main: true },
+    { label: "月謝", en: "MONTHLY", price: "6,000", unit: "円", note: "月5回の月は6,500円（両クラス共通）", main: true },
     { label: "単発参加", en: "DROP-IN", price: "2,000", unit: "円", note: "1回あたり" }
   ],
-  feeNotes: ["兄弟姉妹割引があります。詳しくはお問い合わせください。", "お支払いは最初のレッスン日に現金でお願いします。"],
+  feeNotes: ["兄弟で通う場合は、お得な兄弟料金があります。", "お支払いは最初のレッスン日に現金でお願いします。"],
+  // 兄弟料金（2025年11月22日のInstagram投稿より。合計金額）
+  siblings: [
+    { n: "兄弟2人", m4: "10,000", m5: "11,000" },
+    { n: "兄弟3人", m4: "13,000", m5: "14,000" }
+  ],
   bring: [],      // 持ち物（例 ["ボール（4号球）", "飲み物", "室内シューズ"]）確認できたら入力
-  classes: []     // クラス分け（例 [{ name:"キッズ", target:"年長〜小2" }]）確認できたら入力
+  // クラス（2025年11月22日のInstagram投稿より）
+  classes: [
+    { name: "BASIC Future", level: "初心者〜中級者向け", time: "18:45〜20:00",
+      lead: "サッカーを始めたい！ サッカーを楽しみたい！ 新しい趣味を見つけたい！ そんな選手に向けたクラスです。",
+      goal: "サッカーの楽しさを感じながら、基礎技術や考える力を身につけ、自信を持ってプレーできる選手を目指します。" },
+    { name: "BASIC Elite", level: "上級者向け", time: "20:00〜21:00",
+      lead: "すでにサッカーを経験していて、もっと高いレベルを目指したい！ 高い意識・強度の中で成長したい！ そんな選手に向けた本気のクラスです。",
+      goal: "より高い基準を求めながら、技術・判断力・個人戦術を磨き、試合で違いを生み出せる選手を目指します。" }
+  ],
+  classRule: ["現在の実力", "サッカーへの意識", "成長したいという意欲", "目指している目標"]
 };
 
 /* ---------- コーチ ---------- */
@@ -71,7 +85,8 @@ const FAQ = [
   { q: "何歳から参加できますか？", a: "5歳前後から小学6年生までの男女が対象です。女子選手の指導歴もあり、男女ともに歓迎しています。" },
   { q: "無料体験はできますか？", a: "はい。初回の体験は無料です。このサイトの無料体験フォーム、またはお電話でお申し込みください。" },
   { q: "費用はどのくらいかかりますか？", a: "月謝6,000円（水曜日が5回ある月は6,500円）です。入会金・年会費はかかりません。1回2,000円の単発参加もできます。" },
-  { q: "兄弟で通うと割引はありますか？", a: "兄弟姉妹割引があります。詳しくはお問い合わせください。" },
+  { q: "兄弟で通うと割引はありますか？", a: "兄弟料金があります。兄弟2人で月4回の月は合計10,000円（5回の月は11,000円）、3人で合計13,000円（5回の月は14,000円）です。" },
+  { q: "クラスはどうやって決まりますか？", a: "学年だけで決めるのではなく、一人ひとりの現在の実力・サッカーへの意識・成長したいという意欲・目指している目標をふまえて決めます。実力や成長に応じた飛び級制度もあります。" },
   { q: "入会方法を教えてください。", a: "まずは無料体験にお申し込みください。担当より折り返しご連絡します。入会後の月謝は、最初のレッスン日に現金でお支払いください。" },
   { q: "雨や雪の日も練習はありますか？", a: "練習は屋内の施設（フッチ・スポーツパーク pivo）で行うので、天気の心配はいりません。" }
   // 確認できたら追加：他チームとの掛け持ち／持ち物／保護者の当番 など
@@ -144,7 +159,7 @@ const WHY = [
   { t: "全国大会を経験したコーチ陣", d: "高校・大学の全国大会で活躍した選手や、JFL（日本フットボールリーグ）の元選手が在籍。選手として身につけた知見と技術を、惜しみなく伝えます。" },
   { t: "自主性を重視した指導", d: "押しつけ型の指導ではなく、子どもたち自身が考え、判断し、表現する力を伸ばします。" },
   { t: "初心者から上級者まで", d: "個々のレベルに応じたレッスン。プロや強豪校進学を目指す子から、これからサッカーを始める子まで幅広く対応します。" },
-  { t: "通いやすい料金体系", d: "入会金・年会費は0円、月謝6,000円。1回2,000円の単発参加や兄弟姉妹割引もあります。" },
+  { t: "通いやすい料金体系", d: "入会金・年会費は0円、月謝6,000円。1回2,000円の単発参加や兄弟料金もあります。" },
   { t: "一人ひとりの成長を大切に", d: "女子選手の指導歴もあり、男女ともに歓迎。自分のため・チームのために活躍できる選手を育てます。" }
 ];
 const FLOW = [
@@ -191,9 +206,11 @@ function head(en, jp, opt = {}) {
 let _data;
 function loadData() {
   if (_data) return _data;
+  // 同じタブ内では5分間、取得結果を使い回す（ページ移動のたびに待たないように）
+  try { const c = JSON.parse(sessionStorage.getItem("basicData") || "null"); if (c && Date.now() - c.t < 300000) return (_data = Promise.resolve(c.d)); } catch (e) {}
   _data = !CONFIG.GAS_URL ? Promise.resolve(SAMPLE)
     : fetch(CONFIG.GAS_URL + "?api=all").then(r => r.json())
-      .then(d => ({ posts: d.posts || [], videos: d.videos || [] }))
+      .then(d => { d = { posts: d.posts || [], videos: d.videos || [] }; try { sessionStorage.setItem("basicData", JSON.stringify({ t: Date.now(), d })); } catch (e) {} return d; })
       .catch(() => ({ posts: [], videos: [], error: true }));
   return _data;
 }
@@ -430,3 +447,13 @@ const NAV = [
   addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 })();
 window.rescan = window.rescan || (() => {});
+
+// 動画・記事がまだ1件もないあいだは、メニューから FOOTBALL LAB／NEWS を外す（空のページに案内しない）
+if (CONFIG.GAS_URL) loadData().then(d => {
+  if (d.error) return;
+  const page = location.pathname.split("/").pop();
+  [["videos", "lab.html"], ["posts", "news.html"]].forEach(([k, h]) => {
+    if (d[k].length || page === h) return;
+    document.querySelectorAll(`.gnav a[href="${h}"], .ovl-nav a[href="${h}"], .gf-map a[href="${h}"]`).forEach(a => a.parentElement.remove());
+  });
+});
