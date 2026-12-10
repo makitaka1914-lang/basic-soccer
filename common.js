@@ -123,9 +123,9 @@ const NEWS_CATS = {
 
 /* ---------- 育成メソッド・選ばれる理由・入会の流れ（現サイトの掲載内容にもとづく） ---------- */
 const METHOD = [
-  { en: "THINK", jp: "発想力", text: "自由な発想でプレーを生み出す力を育てます。", photo: "images/hero.jpg", alt: "コーチの話を聞く子どもたち" },
-  { en: "DECIDE", jp: "判断力", text: "答えを押しつけず、試合の中で自分で考えてプレーを選ぶ力を伸ばします。", photo: "images/coach2.jpg", alt: "試合でプレーするコーチ 内海 三矢" },
-  { en: "PLAY", jp: "技術力", text: "イメージをプレーで表現するための、ボールコントロールの基礎を身につけます。個々のレベルに応じたレッスンで、一人ひとりの技術を伸ばします。", photo: "images/coach1.jpg", alt: "ボールを蹴る代表 佐藤 玲那也" }
+  { en: "THINK", jp: "発想力", text: "自由な発想でプレーを生み出す力を育てます。", photo: "images/photos/p03.jpg", alt: "作戦ボードを使ってコーチの説明を聞く子どもたち" },
+  { en: "DECIDE", jp: "判断力", text: "答えを押しつけず、試合の中で自分で考えてプレーを選ぶ力を伸ばします。", photo: "images/photos/p15.jpg", alt: "ボールを奪い合うゲーム形式の練習" },
+  { en: "PLAY", jp: "技術力", text: "イメージをプレーで表現するための、ボールコントロールの基礎を身につけます。個々のレベルに応じたレッスンで、一人ひとりの技術を伸ばします。", photo: "images/photos/p10.jpg", alt: "ボールコントロールの練習" }
 ];
 const WHY = [
   { t: "全国大会を経験したコーチ陣", d: "高校・大学の全国大会で活躍した選手や、JFL（日本フットボールリーグ）の元選手が在籍。選手として身につけた知見と技術を、惜しみなく伝えます。" },
@@ -243,7 +243,7 @@ function tiersHTML() {
 
 // ページ末尾の体験CTA
 function ctaBand(l1 = "START YOUR", l2 = "JOURNEY.", jp = "最初の一歩を、BASICで。") {
-  return `<section class="fcta pitch-draw">${PITCH}<div class="ph"><img src="images/hero.jpg" alt="" loading="lazy"></div>
+  return `<section class="fcta pitch-draw">${PITCH}<div class="ph"><img src="images/photos/p08.jpg" alt="" loading="lazy"></div>
     <div class="wrap"><h2 class="rv"><span>${l1}</span><span>${l2}</span></h2><p class="jp rv">${jp}</p>
     <div class="btns rv">${btn("trial.html", "無料体験に申し込む")}${btn("contact.html", "お問い合わせ", "btn-line")}</div></div></section>`;
 }

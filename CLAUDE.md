@@ -25,11 +25,13 @@
 - common.js … ★データはここ：CONFIG, SCHOOL, STAFF, VOICES, FAQ, PARTNERS（tier/industry/area 等。空欄は非表示）, TIERS, CONTENT_SPONSORS, METHOD, WHY, FLOW。共通処理（ヘッダー・全画面メニュー・スマホ下部ナビ・フッター・フォーム・アニメーション）
 - 方針：未確認の情報は空欄のまま＝サイトに出さない。スポンサー区分（tier）は契約が決まるまで空欄（勝手にランク付けしない）
 - CNAME … basic-soccer.com（まだ作っていない。DNS 切り替え時に追加する。先に置くと github.io での試験公開ができない）
-- images/ … 写真（emblem.png＝エンブレム透過PNG（元画像 227px。高解像度版があれば差し替え）, logo.png（旧・未使用）, hero.jpg, hero.mp4, about.png, reason1-3.jpg, coach1-3.jpg, g1-4.jpg, sp*.png）
+- images/ … emblem.png（エンブレム透過PNG・元画像227px）, hero.jpg（トップ・OGP）, about.jpg（代表）, coach1-3.jpg, sp*.(png|jpg)（パートナーロゴ）, photos/p01〜（練習風景。牧田さん提供。EXIF削除・長辺1600px・品質72で保存）
 - gas/Code.gs, gas/Admin.html, gas/appsscript.json … Apps Script（clasp で管理。.clasp.json がプロジェクトの紐づけ）
   - 更新：`clasp push` → `clasp update-deployment AKfycbwQGG8kIn990y5hIc6lFyWdqZAcRLKtd8D4QgFhlRefjw38bh1Zj6ZvrMXY7Pz8DQhKVg`（URL は変わらない）
   - PowerShell では実行ポリシーで `clasp` が動かないので `clasp.cmd` を使う
 - README.md … 公開手順（STEP1〜6）
+- 404.html（ページが見つかりません。サブパス /basic-soccer/ でも動くよう base を自動設定）, robots.txt, sitemap.xml（basic-soccer.com 前提）
+- index.html に構造化データ（JSON-LD：SportsOrganization）
 - _tools/serve.js … ローカル確認用サーバー（`_` 始まりなので GitHub Pages では公開されない）
 
 ## 掲載情報（現サイトから確認済み）
@@ -50,7 +52,7 @@
 
 ## 進捗
 - [x] サイト一式・管理システムのコード作成
-- [ ] 写真・文章の差し替え
+- [ ] 写真・文章の差し替え（練習写真は 2026-12-10 に反映開始）
 - [x] Apps Script をデプロイし GAS_URL を common.js に設定（牧田さんの Google アカウント。スプレッドシート「BASIC 管理」に紐づく）
 - [x] GitHub リポジトリ作成（https://github.com/makitaka1914-lang/basic-soccer 、公開、ブランチ main）
 - [x] GitHub Pages で試験公開（https://makitaka1914-lang.github.io/basic-soccer/ 、main に push すると数分で反映）
