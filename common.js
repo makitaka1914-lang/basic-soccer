@@ -191,9 +191,11 @@ function head(en, jp, opt = {}) {
 let _data;
 function loadData() {
   if (_data) return _data;
+  // 同じタブ内では5分間、取得結果を使い回す（ページ移動のたびに待たないように）
+  try { const c = JSON.parse(sessionStorage.getItem("basicData") || "null"); if (c && Date.now() - c.t < 300000) return (_data = Promise.resolve(c.d)); } catch (e) {}
   _data = !CONFIG.GAS_URL ? Promise.resolve(SAMPLE)
     : fetch(CONFIG.GAS_URL + "?api=all").then(r => r.json())
-      .then(d => ({ posts: d.posts || [], videos: d.videos || [] }))
+      .then(d => { d = { posts: d.posts || [], videos: d.videos || [] }; try { sessionStorage.setItem("basicData", JSON.stringify({ t: Date.now(), d })); } catch (e) {} return d; })
       .catch(() => ({ posts: [], videos: [], error: true }));
   return _data;
 }
@@ -430,3 +432,13 @@ const NAV = [
   addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 })();
 window.rescan = window.rescan || (() => {});
+
+// 動画・記事がまだ1件もないあいだは、メニューから FOOTBALL LAB／NEWS を外す（空のページに案内しない）
+if (CONFIG.GAS_URL) loadData().then(d => {
+  if (d.error) return;
+  const page = location.pathname.split("/").pop();
+  [["videos", "lab.html"], ["posts", "news.html"]].forEach(([k, h]) => {
+    if (d[k].length || page === h) return;
+    document.querySelectorAll(`.gnav a[href="${h}"], .ovl-nav a[href="${h}"], .gf-map a[href="${h}"]`).forEach(a => a.parentElement.remove());
+  });
+});
