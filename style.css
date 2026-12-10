@@ -322,7 +322,7 @@ a.plogo:hover{background:var(--off)}
 .philo-jp{font-size:clamp(20px,2.4vw,28px);font-weight:900;margin:32px 0 18px;line-height:1.6}
 .philo p.body{color:rgba(255,255,255,.75)}
 .philo .tactic{right:-40px;top:40px;width:min(560px,60vw)}
-@media(max-width:900px){.philo-ph{grid-column:1/-1;aspect-ratio:4/3;margin-bottom:40px}.philo-tx{grid-column:1/-1}}
+@media(max-width:900px){.philo-ph{grid-column:1/-1;aspect-ratio:4/5;max-width:440px;margin-bottom:40px}.philo-tx{grid-column:1/-1}}
 
 /* ================================================================
    BASIC METHOD（3つの力：写真・番号・英字の誌面レイアウト）
@@ -780,3 +780,4 @@ ol.flow,ol.feat{list-style:none}
 
 /* コーチ：現在の所属 */
 .now{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--black);background:var(--teal);padding:4px 10px}
+.philo-ph img{object-position:50% 15%}
