@@ -175,6 +175,18 @@ const FLOW = [
 ];
 
 /* ---------- 見本データ（GAS_URL 未設定時だけ表示） ---------- */
+/* ---------- FOOTBALL LAB の動画（サイトに直接のせる分） ---------- */
+// 管理画面（スプレッドシート）に登録した動画と合わせて表示します。同じURLは1つにまとめます。
+// 文章は Instagram の投稿文より。
+const VIDEOS = [
+  { id: "ig-DPV_hw1E5Rm", date: "2025-10-03", title: "個人戦術がチーム力を上げる。判断・決断・実行", url: "https://www.instagram.com/reel/DPV_hw1E5Rm/", category: "戦術",
+    note: "チーム戦術と個人戦術をうまく掛け合わせて、いいチーム、いい選手が生まれる。\n個人戦術がチーム力を上げて、チーム戦術が個人力を上げる。\nBASICサッカースクールでは、個人戦術、グループ戦術を中心に指導しています。\n\nサッカーには同じ現象なんて無い。\nパススピード、シュートスピード、相手の距離、味方の動き、トラップの位置、声かけ。全ての現象が変わる。\nその中で大切な事は、対応力。色々な現象を想定して練習する事。\n判断、決断、実行。\n結果が出た時には、もっとサッカーが楽しくなる。\n楽しいの質を上げて、高いレベルで楽しもう。" },
+  { id: "ig-DNeaeC6y56-", date: "2025-08-18", title: "守備：ボールを奪い切る", url: "https://www.instagram.com/reel/DNeaeC6y56-/", category: "守備",
+    note: "ボールを奪い切る。\n奪った後が1番大切。\n粘り強く、手・体・足の使い方やタイミングが大切です。" },
+  { id: "ig-DNc6XcDRwiQ", date: "2025-08-17", title: "声で伝える、体で伝える。現役選手のコーチング", url: "https://www.instagram.com/reel/DNc6XcDRwiQ/", category: "コーチング", coach: "sato",
+    note: "佐藤コーチが現在も現役でプレーしているからこそ、伝えられる事がある。\n声で伝える、体で伝える（コーチング・お手本）。\n\nBASICサッカースクールで1番大切にしている事は、来てくれた子どもたちにサッカーを楽しんでもらう事。そこから、その子に合ったアドバイスをします。\nコーチ3人体制の手厚いスクールで、個人スキルを伸ばすために一緒に考え、一緒に成長します。\n\nチームで思うような活躍ができない、練習を毎日しているけれどなかなか結果が出ない、周りに比べて特徴がない。\nどうしたらその悩みを解決できるかを一緒に考え、時には子どもたちの試合を実際に見に行き、できている事・できていない事を整理して一緒に解決していきます。\n\nBASICに来てくれている子どもたちを、試合で活躍させられるように全力を尽くします。" }
+];
+
 const SAMPLE = {
   posts: [{ id: "s1", date: "2026-12-09", kind: "お知らせ", title: "ホームページをリニューアルしました", image: "", body: "ホームページをリニューアルしました。" }],
   videos: [{ id: "v1", date: "2026-12-09", title: "（見本）ワンポイント解説", url: "https://www.instagram.com/reel/DPV_hw1E5Rm/", category: "ドリブル", note: "" }]
@@ -209,14 +221,20 @@ function head(en, jp, opt = {}) {
 
 // 記事・動画の読み込み（1回だけ取得して使い回す）
 let _data;
+// 管理画面の動画 ＋ VIDEOS（同じURLは管理画面側を優先）を、日付の新しい順に
+function mergeVideos(list) {
+  const key = u => String(u || "").replace(/[?#].*$/, "").replace(/\/$/, "");
+  const have = new Set((list || []).map(v => key(v.url)));
+  return (list || []).concat(VIDEOS.filter(v => !have.has(key(v.url)))).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
 function loadData() {
   if (_data) return _data;
   // 同じタブ内では5分間、取得結果を使い回す（ページ移動のたびに待たないように）
-  try { const c = JSON.parse(sessionStorage.getItem("basicData") || "null"); if (c && Date.now() - c.t < 300000) return (_data = Promise.resolve(c.d)); } catch (e) {}
+  try { const c = JSON.parse(sessionStorage.getItem("basicData2") || "null"); if (c && Date.now() - c.t < 300000) return (_data = Promise.resolve(c.d)); } catch (e) {}
   _data = !CONFIG.GAS_URL ? Promise.resolve(SAMPLE)
     : fetch(CONFIG.GAS_URL + "?api=all").then(r => r.json())
-      .then(d => { d = { posts: d.posts || [], videos: d.videos || [] }; try { sessionStorage.setItem("basicData", JSON.stringify({ t: Date.now(), d })); } catch (e) {} return d; })
-      .catch(() => ({ posts: [], videos: [], error: true }));
+      .then(d => { d = { posts: d.posts || [], videos: mergeVideos(d.videos) }; try { sessionStorage.setItem("basicData2", JSON.stringify({ t: Date.now(), d })); } catch (e) {} return d; })
+      .catch(() => ({ posts: [], videos: mergeVideos([]), error: true }));
   return _data;
 }
 
