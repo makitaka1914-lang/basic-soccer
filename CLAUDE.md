@@ -45,7 +45,7 @@
 - 事務所：札幌市西区八軒5条東4丁目1
 - 電話：080-5722-3706（代表：佐藤）
 - Instagram：https://www.instagram.com/basic.soccer.school/
-- スポンサー：元サイトの12件（sp1〜sp12、順番も元サイトどおり）を common.js の SPONSORS に登録済み
+- スポンサー：元サイトの12件（sp1〜sp12、順番も元サイトどおり）を common.js の PARTNERS に登録済み。2026-12-11 に株式会社大聖（sp13・札幌市の建設関連）、HOUSE VALUE（sp14・お部屋探し、housevalue.jp）を追加
 
 ## 未入力・要確認（推測で埋めないこと）
 - コーチのメッセージ・資格・読み（kana）　※ローマ字（en）は入力済み

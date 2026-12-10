@@ -115,6 +115,9 @@ const PARTNERS = [
   { id: "suzuki", name: "美園すずき整骨院", logo: "images/sp9.png", url: "", kind: "company", tier: "", industry: "整骨院・ボディケア", area: "" },
   { id: "misono", name: "みその こどもとおとな整骨院", logo: "images/sp10.jpg", url: "", kind: "company", tier: "", industry: "整骨院・ボディケア", area: "",
     sns: { instagram: "https://www.instagram.com/misono.kodomo.otona0101/" } },
+  { id: "taisei", name: "株式会社大聖", logo: "images/sp13.jpg", url: "", kind: "company", tier: "", industry: "建設", area: "札幌市",
+    about: "札幌市を拠点に建設関連の事業を手がけ、地域を支える企業として活動されています。" },
+  { id: "housevalue", name: "HOUSE VALUE", logo: "images/sp14.jpg", url: "https://housevalue.jp/", kind: "company", tier: "", industry: "お部屋探し", area: "" },
   { id: "makita", name: "牧田 隆史 様", logo: "images/sp11.jpg", kind: "person" },
   { id: "kazukawa", name: "数川 直哉 様", logo: "images/sp12.jpg", kind: "person" }
 ];
