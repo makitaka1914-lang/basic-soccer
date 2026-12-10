@@ -12,7 +12,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211b">
+<link rel="stylesheet" href="style.css?v=20261211c">
 </head>
 <body>
 <main id="main">
@@ -28,7 +28,7 @@
 <div id="cta"></div>
 </main>
 
-<script src="common.js?v=20261211b"></script>
+<script src="common.js?v=20261211c"></script>
 <script>
 $("#hList").outerHTML = head("COACHING STAFF", "コーチ一覧");
 $("#clist").innerHTML = STAFF.map((s, i) => `
@@ -37,7 +37,7 @@ $("#clist").innerHTML = STAFF.map((s, i) => `
     <div class="crow-tx">
       <p class="crow-no">0${i + 1}</p>
       <p class="role">${esc(s.roleEn)}｜${esc(s.role)}</p>
-      <h3><a href="coach.html?id=${s.id}">${esc(s.name)}</a></h3>${s.en ? `<p class="enn">${esc(s.en)}</p>` : ""}
+      <h3><a href="coach.html?id=${s.id}">${esc(s.name)}</a></h3>${s.en ? `<p class="enn">${esc(s.en)}</p>` : ""}${s.now ? `<p class="now">${esc(s.now)}</p>` : ""}
       ${has(s.career) ? `<p class="lbl">CAREER｜主な経歴</p><ul class="career">${s.career.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
       <div class="btns on-light" style="margin-top:28px">${btn("coach.html?id=" + s.id, "プロフィールを見る", "btn-dark")}</div>
     </div>

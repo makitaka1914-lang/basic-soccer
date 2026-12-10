@@ -52,13 +52,16 @@ const SCHOOL = {
 };
 
 /* ---------- コーチ ---------- */
-// en：ローマ字表記（本人確認後に入力） message・license など空欄は非表示
+// en：ローマ字表記　now：現在の所属（あれば）　profile：[項目, 内容] の一覧　message・license など空欄は非表示
+// 佐藤・石黒の now / profile / 経歴の最後の1行は、北海道フォルトゥナFC 公式サイトの選手プロフィール（2026年）より
 const STAFF = [
   {
     id: "sato", name: "佐藤 玲那也", en: "RENAYA SATO", kana: "", role: "代表", roleEn: "REPRESENTATIVE",
     photo: "images/coach1.jpg", pos: "50% 30%",
+    now: "北海道フォルトゥナFC 所属（背番号3）",
+    profile: [["出身地", "北海道札幌市"], ["ニックネーム", "れっくん"], ["特技", "行動力"]],
     message: "", philosophy: "", specialty: [], coaching: [], license: [],
-    career: ["アンフィニ（全国出場）", "旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "札幌大学（全国大会出場）", "MIOびわこ滋賀（現：JFLレイラック滋賀）"]
+    career: ["アンフィニ（全国出場）", "旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "札幌大学（全国大会出場）", "MIOびわこ滋賀（現：JFLレイラック滋賀）", "北海道フォルトゥナFC（現所属）"]
   },
   {
     id: "utsumi", name: "内海 三矢", en: "MITSUYA UCHIUMI", kana: "", role: "コーチ", roleEn: "COACH",
@@ -69,8 +72,10 @@ const STAFF = [
   {
     id: "ishiguro", name: "石黒 尚", en: "NAO ISHIGURO", kana: "", role: "コーチ", roleEn: "COACH",
     photo: "images/coach3.jpg", pos: "60% 20%",
+    now: "北海道フォルトゥナFC 所属（背番号10）",
+    profile: [["出身地", "北海道恵庭市"], ["ニックネーム", "ぐろ"], ["特技", "ラテアート"]],
     message: "", philosophy: "", specialty: [], coaching: [], license: [],
-    career: ["コンサドーレ札幌U-15（全国出場）", "東海大札幌高校", "札幌大学（全国大会出場）", "小中高大：北海道選抜"]
+    career: ["コンサドーレ札幌U-15（全国出場）", "東海大札幌高校", "札幌大学（全国大会出場）", "北海道フォルトゥナFC（現所属）", "小中高大：北海道選抜"]
   }
 ];
 

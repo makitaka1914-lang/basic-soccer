@@ -778,3 +778,6 @@ ol.flow,ol.feat{list-style:none}
 .sib td{font-family:var(--num);font-weight:700;font-size:22px}
 .sib td small{font-family:var(--jp);font-size:12px;margin-left:2px}
 @media(max-width:767px){.classes{grid-template-columns:1fr}}
+
+/* コーチ：現在の所属 */
+.now{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--black);background:var(--teal);padding:4px 10px}
