@@ -41,19 +41,19 @@ const SCHOOL = {
 // en：ローマ字表記（本人確認後に入力） message・license など空欄は非表示
 const STAFF = [
   {
-    id: "sato", name: "佐藤 玲那也", en: "", kana: "", role: "代表", roleEn: "REPRESENTATIVE",
+    id: "sato", name: "佐藤 玲那也", en: "RENAYA SATO", kana: "", role: "代表", roleEn: "REPRESENTATIVE",
     photo: "images/coach1.jpg", pos: "50% 30%",
     message: "", philosophy: "", specialty: [], coaching: [], license: [],
     career: ["アンフィニ（全国出場）", "旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "札幌大学（全国大会出場）", "MIOびわこ滋賀（現：JFLレイラック滋賀）"]
   },
   {
-    id: "utsumi", name: "内海 三矢", en: "", kana: "", role: "コーチ", roleEn: "COACH",
+    id: "utsumi", name: "内海 三矢", en: "MITSUYA UCHIUMI", kana: "", role: "コーチ", roleEn: "COACH",
     photo: "images/coach2.jpg", pos: "45% 20%",
     message: "", philosophy: "", specialty: [], coaching: [], license: [],
     career: ["旭川実業高校（全国高校サッカー選手権大会 全国大会出場）", "金沢星稜大学（全国大会出場）"]
   },
   {
-    id: "ishiguro", name: "石黒 尚", en: "", kana: "", role: "コーチ", roleEn: "COACH",
+    id: "ishiguro", name: "石黒 尚", en: "NAO ISHIGURO", kana: "", role: "コーチ", roleEn: "COACH",
     photo: "images/coach3.jpg", pos: "60% 20%",
     message: "", philosophy: "", specialty: [], coaching: [], license: [],
     career: ["コンサドーレ札幌U-15（全国出場）", "東海大札幌高校", "札幌大学（全国大会出場）", "小中高大：北海道選抜"]
@@ -72,8 +72,9 @@ const FAQ = [
   { q: "無料体験はできますか？", a: "はい。初回の体験は無料です。このサイトの無料体験フォーム、またはお電話でお申し込みください。" },
   { q: "費用はどのくらいかかりますか？", a: "月謝6,000円（水曜日が5回ある月は6,500円）です。入会金・年会費はかかりません。1回2,000円の単発参加もできます。" },
   { q: "兄弟で通うと割引はありますか？", a: "兄弟姉妹割引があります。詳しくはお問い合わせください。" },
-  { q: "入会方法を教えてください。", a: "まずは無料体験にお申し込みください。担当より折り返しご連絡します。入会後の月謝は、最初のレッスン日に現金でお支払いください。" }
-  // 確認できたら追加：他チームとの掛け持ち／持ち物／保護者の当番／雨天時の対応 など
+  { q: "入会方法を教えてください。", a: "まずは無料体験にお申し込みください。担当より折り返しご連絡します。入会後の月謝は、最初のレッスン日に現金でお支払いください。" },
+  { q: "雨や雪の日も練習はありますか？", a: "練習は屋内の施設（フッチ・スポーツパーク pivo）で行うので、天気の心配はいりません。" }
+  // 確認できたら追加：他チームとの掛け持ち／持ち物／保護者の当番 など
 ];
 
 /* ---------- パートナー ---------- */
