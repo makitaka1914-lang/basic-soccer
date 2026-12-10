@@ -12,7 +12,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261210b">
+<link rel="stylesheet" href="style.css?v=20261210c">
 </head>
 <body>
 <main id="main">
@@ -65,10 +65,13 @@
 <section class="sec off" id="features">
   <div class="wrap"><div id="hFeat"></div><ol class="feat" id="feat"></ol></div>
 </section>
+<section class="sec" id="gallery">
+  <div class="wrap"><div id="hGal"></div><div class="gal" id="gal"></div></div>
+</section>
 <div id="cta"></div>
 </main>
 
-<script src="common.js?v=20261210b"></script>
+<script src="common.js?v=20261210c"></script>
 <script>
 $("#hSchool").outerHTML = head("ABOUT THE SCHOOL", "スクール紹介");
 $("#hMsg").outerHTML = head("MESSAGE", "代表メッセージ");
@@ -78,6 +81,8 @@ $("#hFeat").outerHTML = head("FEATURES", "スクールの特徴");
 $("#m3").innerHTML = METHOD.map((m, i) => `<article class="m3-i rv d${i}"><div class="ph" style="aspect-ratio:4/3"><img src="${m.photo}" alt="${esc(m.alt)}" loading="lazy"></div>
   <p class="mtd-no">0${i + 1}</p><h3><span class="mtd-en">${m.en}</span><span class="mtd-jp" style="display:block">${m.jp}</span></h3><p>${m.text}</p></article>`).join("");
 $("#feat").innerHTML = WHY.map((w, i) => `<li class="rv"><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${w.t}</h3><p>${w.d}</p></li>`).join("");
+$("#hGal").outerHTML = head("GALLERY", "活動の様子");
+$("#gal").innerHTML = GALLERY.map(g => `<figure class="ph rv-ph rv${g.wide ? " wide" : ""}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"></figure>`).join("");
 $("#cta").outerHTML = ctaBand();
 rescan();
 </script>

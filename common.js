@@ -115,6 +115,19 @@ const CONTENT_SPONSORS = {
   news: null   // ニュース
 };
 
+/* ---------- 活動の様子（ABOUTページのギャラリー。images/photos/ に入れた写真を並べる順に） ---------- */
+const GALLERY = [
+  { src: "images/photos/p18.jpg", alt: "スクール生とコーチの集合写真", wide: true },
+  { src: "images/photos/p16.jpg", alt: "笑顔でボールを追いかける子ども" },
+  { src: "images/photos/p01.jpg", alt: "試合中、ベンチで試合を見つめる子どもたち" },
+  { src: "images/photos/p12.jpg", alt: "ボールを足元に置いて笑う子ども" },
+  { src: "images/photos/p04.jpg", alt: "体育館でボールを使ったウォーミングアップ" },
+  { src: "images/photos/p09.jpg", alt: "コーンの間をドリブルする練習" },
+  { src: "images/photos/p13.jpg", alt: "ボールに足をのせて練習を待つ選手" },
+  { src: "images/photos/p19.jpg", alt: "練習後の集合写真" },
+  { src: "images/photos/p20.jpg", alt: "練習後の集合写真" }
+];
+
 /* ---------- ニュースのカテゴリ（管理画面の「種別」→ 英字表記） ---------- */
 const NEWS_CATS = {
   "お知らせ": "INFORMATION", "ブログ": "STORIES", "活動レポート": "REPORT", "トレーニング": "TRAINING",

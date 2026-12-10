@@ -16,7 +16,7 @@
 ## ファイル構成
 2026-12 にブランドから全面リニューアル（コンセプト：BEYOND THE BASIC. / MORE THAN A FOOTBALL SCHOOL.）
 - index.html … トップ（ヒーロー／パートナー／QUICK INFORMATION／ニュース／PHILOSOPHY／BASIC METHOD／WHY BASIC／コーチ／保護者の声※／FOOTBALL LAB※／料金／パートナー／FAQ／CTA）※データがある時だけ表示
-- about.html（BASICについて）, school.html（スクール案内・料金・流れ・FAQ）, coaches.html + coach.html?id=（コーチ）
+- about.html（BASICについて・最後に GALLERY＝common.js の GALLERY）, school.html（スクール案内・料金・流れ・FAQ）, coaches.html + coach.html?id=（コーチ）
 - lab.html（ワンポイント動画一覧・?id= で詳細）, news.html（ニュース一覧・?id= で記事）※GASのデータ
 - partners.html（パートナー一覧・絞り込み）, partner.html?id=（企業ページ）
 - trial.html（無料体験＋フォーム）, contact.html（お問い合わせ＋プライバシーポリシー）
