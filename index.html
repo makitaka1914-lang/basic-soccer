@@ -13,7 +13,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211">
+<link rel="stylesheet" href="style.css?v=20261211b">
 <style>.home .gf-partners{display:none}</style>
 <script type="application/ld+json">
 {
@@ -22,7 +22,7 @@
  "name": "BASICサッカースクール",
  "alternateName": "BASIC SOCCER SCHOOL",
  "sport": "サッカー",
- "description": "札幌市白石区の子どもサッカースクール。5歳前後〜小学6年生の男女が対象。毎週水曜 18:45〜20:00、屋内施設で開催。初回体験無料。",
+ "description": "札幌市白石区の子どもサッカースクール。5歳前後〜小学6年生の男女が対象。毎週水曜、屋内施設で開催（初心者〜中級者向け BASIC Future 18:45〜20:00／上級者向け BASIC Elite 20:00〜21:00）。初回体験無料。",
  "url": "https://basic-soccer.com/",
  "logo": "https://basic-soccer.com/images/emblem.png",
  "image": "https://basic-soccer.com/images/hero.jpg",
@@ -69,7 +69,7 @@
       <a class="btn btn-line" href="about.html"><span>BASICについて知る</span><svg class="arw" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
   </div>
-  <div class="hero-meta"><b>SAPPORO / SHIROISHI</b>EVERY WEDNESDAY 18:45–20:00</div>
+  <div class="hero-meta"><b>SAPPORO / SHIROISHI</b>EVERY WEDNESDAY 18:45–21:00</div>
   <a class="scroll-ind" href="#partners-top">SCROLL<i></i></a>
 </section>
 
@@ -89,7 +89,7 @@
   <div class="wrap">
     <div id="hQuick"></div>
     <div class="qi rv" id="qi"></div>
-    <div class="qi-foot"><p>※兄弟姉妹割引あり。お支払いは最初のレッスン日に現金で。</p><div class="btns on-light" id="qiBtns"></div></div>
+    <div class="qi-foot"><p>※兄弟料金あり。お支払いは最初のレッスン日に現金で。</p><div class="btns on-light" id="qiBtns"></div></div>
   </div>
 </section>
 
@@ -204,7 +204,7 @@
 
 </main>
 
-<script src="common.js?v=20261211"></script>
+<script src="common.js?v=20261211b"></script>
 <script>
 // 背景動画（設定があるときだけ）
 if (CONFIG.HERO_VIDEO) $("#heroMedia").insertAdjacentHTML("beforeend", `<video autoplay muted loop playsinline poster="images/hero.jpg" src="${esc(CONFIG.HERO_VIDEO)}"></video>`);
@@ -228,9 +228,9 @@ $("#topLogos").innerHTML = companies().map(p => partnerLogo(p)).join("");
 $("#qi").innerHTML = `
   <div><p class="lb">AGE<small>対象</small></p><p class="big">5<small>歳前後〜小学6年生</small></p><p class="sub">男女ともに歓迎</p></div>
   <div><p class="lb">DAY<small>開催曜日</small></p><p class="big cond">WED.<small>毎週水曜日</small></p><p class="sub">${esc(SCHOOL.count)}</p></div>
-  <div><p class="lb">TIME<small>活動時間</small></p><p class="big">18:45<small>〜20:00</small></p><p class="sub">75分のレッスン</p></div>
+  <div><p class="lb">TIME<small>活動時間</small></p><p class="big">18:45<small>〜21:00</small></p><p class="sub">Future 18:45〜20:00<br>Elite 20:00〜21:00</p></div>
   <div><p class="lb">PLACE<small>開催場所</small></p><p class="big cond">PIVO</p><p class="sub">${esc(SCHOOL.venue)}<br><a href="${SCHOOL.mapUrl}" target="_blank" rel="noopener">${esc(SCHOOL.venueArea)}（地図を開く）</a></p></div>
-  <div><p class="lb">MONTHLY<small>月謝</small></p><p class="big">6,000<small>円</small></p><p class="sub">水曜日が5回ある月は6,500円<br>入会金・年会費 0円</p></div>
+  <div><p class="lb">MONTHLY<small>月謝</small></p><p class="big">6,000<small>円</small></p><p class="sub">月5回の月は6,500円<br>入会金・年会費 0円</p></div>
   <div class="hl"><p class="lb">FREE TRIAL<small>無料体験</small></p><p class="big">FREE</p><p class="sub">初回の体験は無料です</p></div>`;
 $("#qiBtns").innerHTML = btn("school.html", "スクール案内を見る", "btn-line dk") + btn("trial.html", "無料体験に申し込む");
 
