@@ -496,9 +496,7 @@ a.plogo:hover{background:var(--off)}
 .tier.person .plogos{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.tier.person .plogo{height:80px}.tier.person .plogo img{max-height:44px}
 
 /* パートナー一覧（企業紹介メディア） */
-.pfilter{display:grid;grid-template-columns:1fr auto auto;gap:12px;margin-bottom:36px}
-.pfilter select{font:inherit;font-size:15px;padding:11px 14px;border:1px solid var(--line);background:#fff;min-width:180px}
-@media(max-width:700px){.pfilter{grid-template-columns:1fr}.search{flex:1}}
+@media(max-width:700px){.search{flex:1}}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--black);border-left:1px solid var(--line)}
 .pc{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;transition:background .3s}
 .pc:hover{background:var(--off)}

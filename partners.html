@@ -12,7 +12,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211d">
+<link rel="stylesheet" href="style.css?v=20261211e">
 </head>
 <body>
 <main id="main">
@@ -27,35 +27,24 @@
 <section class="sec" id="list">
   <div class="wrap">
     <div id="hList"></div>
-    <div class="pfilter" id="pfilter"></div>
     <div class="pgrid" id="pgrid"></div>
-    <p class="empty" id="pnone" hidden>該当するパートナーがありません</p>
     <div class="mt-l" id="supporters"></div>
   </div>
 </section>
 </main>
 
-<script src="common.js?v=20261211d"></script>
+<script src="common.js?v=20261211e"></script>
 <script>
 $("#hList").outerHTML = head("OUR PARTNERS", "パートナー企業・店舗");
 const list = companies(), tierOrder = TIERS.map(t => t.key);
 list.sort((a, b) => tierOrder.indexOf(a.tier || "") - tierOrder.indexOf(b.tier || ""));
-const inds = [...new Set(list.map(p => p.industry).filter(Boolean))], areas = [...new Set(list.map(p => p.area).filter(Boolean))];
-$("#pfilter").innerHTML = `<label class="search"><span class="hp">企業名で検索</span><input type="search" id="q" placeholder="企業名で探す"></label>
-  ${inds.length ? `<select id="ind" aria-label="業種"><option value="">すべての業種</option>${inds.map(x => `<option>${esc(x)}</option>`).join("")}</select>` : ""}
-  ${areas.length ? `<select id="area" aria-label="エリア"><option value="">すべてのエリア</option>${areas.map(x => `<option>${esc(x)}</option>`).join("")}</select>` : ""}`;
 const tierOf = p => TIERS.find(t => t.key === p.tier && p.tier);
 const card = p => `<a class="pc" href="partner.html?id=${p.id}">
   <div class="lg">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy">` : esc(p.name)}</div>
   <div class="tx"><div class="tags">${tierOf(p) ? `<span class="tag tier">${tierOf(p).en}</span>` : ""}${p.industry ? `<span class="tag">${esc(p.industry)}</span>` : ""}${p.area ? `<span class="tag">${esc(p.area)}</span>` : ""}</div>
   <h3>${esc(p.name)}</h3>${p.catch || p.about ? `<p>${esc(p.catch || p.about)}</p>` : ""}${has(p.benefits) ? `<p><b class="tag tier">FAMILY BENEFITS</b></p>` : ""}
   <p class="go">VIEW PARTNER ${ARROW}</p></div></a>`;
-const show = () => {
-  const q = $("#q").value.trim(), ind = $("#ind") ? $("#ind").value : "", ar = $("#area") ? $("#area").value : "";
-  const r = list.filter(p => (!q || p.name.includes(q)) && (!ind || p.industry === ind) && (!ar || p.area === ar));
-  $("#pgrid").innerHTML = r.map(card).join(""); $("#pnone").hidden = r.length > 0;
-};
-$("#pfilter").addEventListener("input", show); show();
+$("#pgrid").innerHTML = list.map(card).join("");
 if (persons().length) $("#supporters").innerHTML = `<div class="tier person"><div class="tier-h"><span class="en">SUPPORTERS</span><span class="jp">個人サポーター</span></div><div class="plogos">${persons().map(p => partnerLogo(p)).join("")}</div></div>`;
 rescan();
 </script>

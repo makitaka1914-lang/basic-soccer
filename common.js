@@ -177,13 +177,13 @@ const FLOW = [
 /* ---------- 見本データ（GAS_URL 未設定時だけ表示） ---------- */
 /* ---------- FOOTBALL LAB の動画（サイトに直接のせる分） ---------- */
 // 管理画面（スプレッドシート）に登録した動画と合わせて表示します。同じURLは1つにまとめます。
-// 文章は Instagram の投稿文より。
+// 文章は Instagram の投稿文より。thumb（一覧の表紙画像）は images/lab/ に保存。
 const VIDEOS = [
-  { id: "ig-DPV_hw1E5Rm", date: "2025-10-03", title: "個人戦術がチーム力を上げる。判断・決断・実行", url: "https://www.instagram.com/reel/DPV_hw1E5Rm/", category: "戦術",
+  { id: "ig-DPV_hw1E5Rm", thumb: "images/lab/DPV_hw1E5Rm.jpg", date: "2025-10-03", title: "個人戦術がチーム力を上げる。判断・決断・実行", url: "https://www.instagram.com/reel/DPV_hw1E5Rm/", category: "戦術",
     note: "チーム戦術と個人戦術をうまく掛け合わせて、いいチーム、いい選手が生まれる。\n個人戦術がチーム力を上げて、チーム戦術が個人力を上げる。\nBASICサッカースクールでは、個人戦術、グループ戦術を中心に指導しています。\n\nサッカーには同じ現象なんて無い。\nパススピード、シュートスピード、相手の距離、味方の動き、トラップの位置、声かけ。全ての現象が変わる。\nその中で大切な事は、対応力。色々な現象を想定して練習する事。\n判断、決断、実行。\n結果が出た時には、もっとサッカーが楽しくなる。\n楽しいの質を上げて、高いレベルで楽しもう。" },
-  { id: "ig-DNeaeC6y56-", date: "2025-08-18", title: "守備：ボールを奪い切る", url: "https://www.instagram.com/reel/DNeaeC6y56-/", category: "守備",
+  { id: "ig-DNeaeC6y56-", thumb: "images/lab/DNeaeC6y56-.jpg", date: "2025-08-18", title: "守備：ボールを奪い切る", url: "https://www.instagram.com/reel/DNeaeC6y56-/", category: "守備",
     note: "ボールを奪い切る。\n奪った後が1番大切。\n粘り強く、手・体・足の使い方やタイミングが大切です。" },
-  { id: "ig-DNc6XcDRwiQ", date: "2025-08-17", title: "声で伝える、体で伝える。現役選手のコーチング", url: "https://www.instagram.com/reel/DNc6XcDRwiQ/", category: "コーチング", coach: "sato",
+  { id: "ig-DNc6XcDRwiQ", thumb: "images/lab/DNc6XcDRwiQ.jpg", date: "2025-08-17", title: "声で伝える、体で伝える。現役選手のコーチング", url: "https://www.instagram.com/reel/DNc6XcDRwiQ/", category: "コーチング", coach: "sato",
     note: "佐藤コーチが現在も現役でプレーしているからこそ、伝えられる事がある。\n声で伝える、体で伝える（コーチング・お手本）。\n\nBASICサッカースクールで1番大切にしている事は、来てくれた子どもたちにサッカーを楽しんでもらう事。そこから、その子に合ったアドバイスをします。\nコーチ3人体制の手厚いスクールで、個人スキルを伸ばすために一緒に考え、一緒に成長します。\n\nチームで思うような活躍ができない、練習を毎日しているけれどなかなか結果が出ない、周りに比べて特徴がない。\nどうしたらその悩みを解決できるかを一緒に考え、時には子どもたちの試合を実際に見に行き、できている事・できていない事を整理して一緒に解決していきます。\n\nBASICに来てくれている子どもたちを、試合で活躍させられるように全力を尽くします。" }
 ];
 
@@ -253,7 +253,8 @@ function embedOf(url) {
 // 動画カード（一覧用：サムネイル＋再生ボタン → 詳細ページへ）
 function videoCard(v, cls = "") {
   const e = embedOf(v.url), coach = STAFF.find(s => s.name === v.coach || s.id === v.coach);
-  const thumb = e && e.thumb ? `<img src="${e.thumb}" alt="" loading="lazy">`
+  const t = v.thumb || (e && e.thumb);
+  const thumb = t ? `<img src="${esc(t)}" alt="" loading="lazy">`
     : `<div class="vthumb-gfx"><span>${esc(v.category || "ONE POINT")}</span></div>`;
   return `<a class="vcard ${cls}" href="lab.html?id=${encodeURIComponent(v.id)}">
     <div class="vthumb">${thumb}<span class="play" aria-hidden="true"></span>${e ? `<span class="vsrc">${e.type}</span>` : ""}</div>
