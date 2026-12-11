@@ -24,7 +24,7 @@
 - style.css … デザインシステム。冒頭の CSS 変数（モノトーン＋エンブレム由来の紺 #062750・ミント #5ED2C9）
 - common.js … ★データはここ：CONFIG, SCHOOL, STAFF, VOICES, FAQ, PARTNERS（tier/industry/area 等。空欄は非表示）, TIERS, CONTENT_SPONSORS, METHOD, WHY, FLOW。共通処理（ヘッダー・全画面メニュー・スマホ下部ナビ・フッター・フォーム・アニメーション）
 - 方針：未確認の情報は空欄のまま＝サイトに出さない。スポンサー区分（tier）は代表が決めたものだけ入れる（勝手にランク付けしない）
-  - 2026-12-11 代表の指示：メインスポンサー（MAIN）＝北海葬祭（sp15.svg）、他の企業はすべてオフィシャルスポンサー（OFFICIAL）。個人はサポーター
+  - 2026-12-11 代表の指示：メインスポンサー（MAIN）＝北海葬祭（sp15.svg）、他の企業・個人はすべてオフィシャルスポンサー（OFFICIAL）
 - CNAME … basic-soccer.com（まだ作っていない。DNS 切り替え時に追加する。先に置くと github.io での試験公開ができない）
 - images/ … lab/（FOOTBALL LAB の表紙画像。Instagram の投稿から保存）, emblem.png（エンブレム透過PNG・元画像227px）, hero.jpg（トップ）, og/（SNS共有用 1200×630。ページごとに練習写真を切り出し。og:image で指定）, about.jpg（代表）, coach1-3.jpg, sp*.(png|jpg)（パートナーロゴ）, photos/p01〜（練習風景。牧田さん提供。EXIF削除・長辺1600px・品質72で保存）
 - gas/Code.gs, gas/Admin.html, gas/appsscript.json … Apps Script（clasp で管理。.clasp.json がプロジェクトの紐づけ）
