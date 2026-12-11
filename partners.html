@@ -19,7 +19,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211j">
+<link rel="stylesheet" href="style.css?v=20261211k">
 </head>
 <body>
 <main id="main">
@@ -40,18 +40,16 @@
 </section>
 </main>
 
-<script src="common.js?v=20261211j"></script>
+<script src="common.js?v=20261211k"></script>
 <script>
-$("#hList").outerHTML = head("OUR PARTNERS", "パートナー企業・店舗");
-const list = companies(), tierOrder = TIERS.map(t => t.key);
-list.sort((a, b) => tierOrder.indexOf(a.tier || "") - tierOrder.indexOf(b.tier || ""));
-const tierOf = p => TIERS.find(t => t.key === p.tier && p.tier);
+$("#hList").outerHTML = head("OUR SPONSORS", "スポンサー企業・店舗");
 const card = p => `<a class="pc" href="partner.html?id=${p.id}">
   <div class="lg">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy">` : esc(p.name)}</div>
-  <div class="tx"><div class="tags">${tierOf(p) ? `<span class="tag tier">${tierOf(p).en}</span>` : ""}${p.industry ? `<span class="tag">${esc(p.industry)}</span>` : ""}${p.area ? `<span class="tag">${esc(p.area)}</span>` : ""}</div>
+  <div class="tx"><div class="tags">${p.industry ? `<span class="tag">${esc(p.industry)}</span>` : ""}${p.area ? `<span class="tag">${esc(p.area)}</span>` : ""}</div>
   <h3>${esc(p.name)}</h3>${p.catch || p.about ? `<p>${esc(p.catch || p.about)}</p>` : ""}${has(p.benefits) ? `<p><b class="tag tier">FAMILY BENEFITS</b></p>` : ""}
   <p class="go">VIEW PARTNER ${ARROW}</p></div></a>`;
-$("#pgrid").innerHTML = list.map(card).join("");
+$("#pgrid").outerHTML = TIERS.map(t => ({ t, list: companies().filter(p => (p.tier || "") === t.key) })).filter(g => g.list.length)
+  .map(g => `<div class="tier ptier ${g.t.key}"><div class="tier-h"><span class="en">${g.t.en}</span><span class="jp">${g.t.jp}</span></div><div class="pgrid">${g.list.map(card).join("")}</div></div>`).join("");
 if (persons().length) $("#supporters").innerHTML = `<div class="tier person"><div class="tier-h"><span class="en">SUPPORTERS</span><span class="jp">個人サポーター</span></div><div class="plogos">${persons().map(p => partnerLogo(p)).join("")}</div></div>`;
 rescan();
 </script>

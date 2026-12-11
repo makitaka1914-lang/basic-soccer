@@ -492,7 +492,6 @@ a.plogo:hover{background:var(--off)}
 .tier .plogos{border-top:0}
 .tier.MAIN .plogos{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.tier.MAIN .plogo{height:180px}.tier.MAIN .plogo img{max-height:110px}
 .tier.OFFICIAL .plogos{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.tier.OFFICIAL .plogo{height:140px}.tier.OFFICIAL .plogo img{max-height:80px}
-.tier.SUPPORT .plogo{height:112px}
 .tier.person .plogos{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.tier.person .plogo{height:80px}.tier.person .plogo img{max-height:44px}
 
 /* パートナー一覧（企業紹介メディア） */
@@ -789,3 +788,9 @@ ol.flow,ol.feat{list-style:none}
 .qt dt small{font-family:var(--jp);font-weight:500;font-size:12px;color:var(--mid);margin-left:8px;letter-spacing:0}
 .qt dd{margin:0;font-family:var(--num);font-weight:700;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em}
 @media(max-width:600px){.qt dt small{display:block;margin:2px 0 0}.qt > div{display:block}}
+/* スポンサー区分（PARTNERS ページ） */
+.ptier .pgrid{border-top:0}
+.ptier.MAIN .pgrid{grid-template-columns:1fr}
+@media(min-width:768px){.ptier.MAIN .pc{flex-direction:row}.ptier.MAIN .pc .lg{flex:0 0 46%;height:auto;min-height:220px;border-bottom:0;border-right:1px solid var(--line)}.ptier.MAIN .pc .tx{padding:32px 36px}.ptier.MAIN .pc h3{font-size:22px}.ptier.MAIN .pc p{-webkit-line-clamp:5}}
+@media(max-width:600px){.tier.OFFICIAL .plogos{grid-template-columns:repeat(2,1fr)}.tier.OFFICIAL .plogo{height:96px}.tier.OFFICIAL .plogo img{max-height:56px}.tier.MAIN .plogos{grid-template-columns:1fr}.tier.MAIN .plogo{height:140px}}
+.gh-sp img{max-width:180px;object-fit:contain}
