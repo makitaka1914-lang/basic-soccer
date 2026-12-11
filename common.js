@@ -100,7 +100,7 @@ const FAQ = [
 /* ---------- パートナー ---------- */
 // tier（区分）："MAIN"（メインスポンサー）／"OFFICIAL"（オフィシャルスポンサー）。2026-12-11 代表の指示で設定。
 //   新しい企業は区分が決まるまで空欄（区分なしの「PARTNERS」として表示。勝手にランク付けしない）。
-// kind："company"（企業・店舗。個別ページあり）／"person"（個人サポーター）
+// kind："company"（企業・店舗。個別ページあり）／"person"（個人。個別ページなし。tier が空なら「SUPPORTERS」に表示）
 // 以下の項目は空欄なら非表示：industry（業種）area（エリア）catch about message services benefits address hours tel sns photo
 // about（企業紹介）は各社の公式サイト・公式Instagramの掲載内容より（2026-12-11 確認。KJ HOUSE・RAY・美園すずき整骨院 は BASIC 公式Instagramのスポンサー契約投稿（2025-03）より。大聖は代表からの紹介文より。北海葬祭は公式サイトの会社概要より）
 const PARTNERS = [
@@ -132,8 +132,8 @@ const PARTNERS = [
     sns: { instagram: "https://www.instagram.com/taisei__08041001/" } },
   { id: "housevalue", name: "ハウスバリュー株式会社", logo: "images/sp14.jpg", url: "https://housevalue.jp/", kind: "company", tier: "OFFICIAL", industry: "不動産（お部屋探し）", area: "札幌市",
     about: "お部屋探しサービス「HOUSE VALUE（ハウスバリュー）」を運営する、北海道知事免許の不動産会社です。仲介手数料0円で、札幌市内全エリアの賃貸物件を紹介しています。24時間の無料相談にも対応しています。" },
-  { id: "makita", name: "牧田 隆史 様", logo: "images/sp11.jpg", kind: "person" },
-  { id: "kazukawa", name: "数川 直哉 様", logo: "images/sp12.jpg", kind: "person" }
+  { id: "makita", name: "牧田 隆史 様", logo: "images/sp11.jpg", kind: "person", tier: "OFFICIAL" },
+  { id: "kazukawa", name: "数川 直哉 様", logo: "images/sp12.jpg", kind: "person", tier: "OFFICIAL" }
 ];
 
 // パートナー区分（表示名と順番）
@@ -218,6 +218,8 @@ const catEn = k => NEWS_CATS[k] || "NEWS";
 const partnerById = id => PARTNERS.find(p => p.id === id);
 const companies = () => PARTNERS.filter(p => p.kind !== "person");
 const persons = () => PARTNERS.filter(p => p.kind === "person");
+// 区分ごとの一覧（区分のある個人も含む。区分なしの個人は SUPPORTERS へ）
+const tierList = key => PARTNERS.filter(p => (p.tier || "") === key && (p.tier || p.kind !== "person"));
 const ARROW = '<svg class="arw" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
 function img(src, alt, cls = "") {
@@ -301,8 +303,8 @@ function partnerLogo(p, cls = "") {
 
 // パートナー一覧（区分ごと。区分が未設定の企業はまとめて「PARTNERS」）
 function tiersHTML(withPersons = true) {
-  const groups = TIERS.map(t => ({ t, list: companies().filter(p => (p.tier || "") === t.key) })).filter(g => g.list.length);
-  const ps = withPersons ? persons() : [];
+  const groups = TIERS.map(t => ({ t, list: tierList(t.key) })).filter(g => g.list.length);
+  const ps = withPersons ? persons().filter(p => !p.tier) : [];
   return groups.map(g => `<div class="tier ${g.t.key}"><div class="tier-h"><span class="en">${g.t.en}</span><span class="jp">${g.t.jp}</span></div>
     <div class="plogos">${g.list.map(p => partnerLogo(p)).join("")}</div></div>`).join("")
     + (ps.length ? `<div class="tier person"><div class="tier-h"><span class="en">SUPPORTERS</span><span class="jp">個人サポーター</span></div>
