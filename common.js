@@ -98,37 +98,39 @@ const FAQ = [
 ];
 
 /* ---------- パートナー ---------- */
-// tier（区分）：契約内容が決まったら "MAIN" "OFFICIAL" "SUPPORT" "COMMUNITY" "SUPPLIER" のどれかを入力。
-//   空欄のあいだは区分なしの「PARTNERS」として、同じ大きさで表示します（勝手にランク付けしない）。
+// tier（区分）："MAIN"（メインスポンサー）／"OFFICIAL"（オフィシャルスポンサー）。2026-12-11 代表の指示で設定。
+//   新しい企業は区分が決まるまで空欄（区分なしの「PARTNERS」として表示。勝手にランク付けしない）。
 // kind："company"（企業・店舗。個別ページあり）／"person"（個人サポーター）
 // 以下の項目は空欄なら非表示：industry（業種）area（エリア）catch about message services benefits address hours tel sns photo
-// about（企業紹介）は各社の公式サイト・公式Instagramの掲載内容より（2026-12-11 確認。KJ HOUSE・RAY・美園すずき整骨院 は BASIC 公式Instagramのスポンサー契約投稿（2025-03）より。大聖は代表からの紹介文より）
+// about（企業紹介）は各社の公式サイト・公式Instagramの掲載内容より（2026-12-11 確認。KJ HOUSE・RAY・美園すずき整骨院 は BASIC 公式Instagramのスポンサー契約投稿（2025-03）より。大聖は代表からの紹介文より。北海葬祭は公式サイトの会社概要より）
 const PARTNERS = [
-  { id: "start", name: "株式会社スタート", logo: "images/sp1.png", url: "https://hokkaido-start.com/", kind: "company", tier: "", industry: "不動産・居住支援", area: "札幌市",
+  { id: "hokkaisousai", name: "北海葬祭株式会社", logo: "images/sp15.svg", url: "https://www.hokkaisousai.jp/", kind: "company", tier: "MAIN", industry: "葬儀・葬祭", area: "札幌市中央区",
+    about: "1937年創業、札幌市の葬儀社です。「まごころセレモニー」をモットーに、直葬・家族葬から一般葬・社葬まで、事前相談からお葬式後のアフターサービスまでトータルでサポートしています。札幌市内に直営の「北海斎場」（山鼻・豊平・手稲・中央）があり、24時間365日対応しています。" },
+  { id: "start", name: "株式会社スタート", logo: "images/sp1.png", url: "https://hokkaido-start.com/", kind: "company", tier: "OFFICIAL", industry: "不動産・居住支援", area: "札幌市",
     about: "札幌市を中心に、連帯保証人・保証会社の審査不要で入居できる賃貸物件を取り扱っています。北海道知事指定の住宅確保要配慮者居住支援法人として、住まいの確保が難しい方の入居支援や生活保護の申請サポート、就労支援・介護支援にも取り組んでいます。" },
-  { id: "signal", name: "株式会社SIGNAL", logo: "images/sp2.png", url: "https://www.sapporo-signal.com/", kind: "company", tier: "", industry: "訪問看護・グループホーム", area: "札幌市中央区",
+  { id: "signal", name: "株式会社SIGNAL", logo: "images/sp2.png", url: "https://www.sapporo-signal.com/", kind: "company", tier: "OFFICIAL", industry: "訪問看護・グループホーム", area: "札幌市中央区",
     about: "札幌市を中心に、訪問看護事業「CoCoA看護ステーション」と「グループホームCaCaO」を運営しています。医療の現場で求められる「ヒューマンケア」を大切に、利用者様やご家族の声に耳を傾けた看護・介護サービスの提供に努めています。" },
-  { id: "pivo", name: "フッチ・スポーツパーク pivo", logo: "images/sp3.png", url: "https://fsp-pivo.com/", kind: "company", tier: "", industry: "スポーツ施設", area: "札幌市白石区",
+  { id: "pivo", name: "フッチ・スポーツパーク pivo", logo: "images/sp3.png", url: "https://fsp-pivo.com/", kind: "company", tier: "OFFICIAL", industry: "スポーツ施設", area: "札幌市白石区",
     about: "札幌市白石区北郷にあるフットサル場です（運営：合同会社JBSスポーツ）。38m×18mのメインコートと20m×10mのサブコートを備え、キッズスクールや個サル、親子フットサルなどのイベントも開催しています。BASICサッカースクールの活動会場です。" },
-  { id: "kjhouse", name: "KJ HOUSEパートナーズ合同会社", logo: "images/sp4.png", url: "https://kj-house-ptn.com/", kind: "company", tier: "", industry: "不動産", area: "札幌市",
+  { id: "kjhouse", name: "KJ HOUSEパートナーズ合同会社", logo: "images/sp4.png", url: "https://kj-house-ptn.com/", kind: "company", tier: "OFFICIAL", industry: "不動産", area: "札幌市",
     about: "札幌市で、不動産の管理、新築の企画、プロパティマネジメント、内装・大規模修繕・建物解体、損害保険代理店の業務を手がけています。お部屋探しでは、仲介手数料無料・初期費用を抑えた物件探しにも対応しています。" },
-  { id: "ray", name: "合同会社RAY", logo: "images/sp5.jpg", url: "", kind: "company", tier: "", industry: "相談支援事業所", area: "札幌市",
+  { id: "ray", name: "合同会社RAY", logo: "images/sp5.jpg", url: "", kind: "company", tier: "OFFICIAL", industry: "相談支援事業所", area: "札幌市",
     about: "札幌市内で相談支援事業所として活動しています。生活の中での困りごとや悩みごとなど、さまざまな相談の解決に向けて一緒に考えながら、地域の社会資源などの情報提供や紹介を行い、ほかの関係機関とも連携して支援しています。" },
-  { id: "kumagai", name: "合同会社熊谷プランニング", logo: "images/sp6.jpg", url: "https://kumanoko2024.com/", kind: "company", tier: "", industry: "障がい者グループホーム", area: "札幌市",
+  { id: "kumagai", name: "合同会社熊谷プランニング", logo: "images/sp6.jpg", url: "https://kumanoko2024.com/", kind: "company", tier: "OFFICIAL", industry: "障がい者グループホーム", area: "札幌市",
     about: "札幌市豊平区で、軽度の知的障がい・精神障がいをお持ちの方向けのグループホーム「くまのこ」を運営しています（2024年9月開設）。利用者さんを「我が子のように大切にする」という想いから名付けられました。" },
-  { id: "aquaclara", name: "アクアクララ北海道", logo: "images/sp7.jpg", url: "https://hokkaido.aquaclara-web.jp/", kind: "company", tier: "", industry: "ウォーターサーバー", area: "札幌市白石区",
+  { id: "aquaclara", name: "アクアクララ北海道", logo: "images/sp7.jpg", url: "https://hokkaido.aquaclara-web.jp/", kind: "company", tier: "OFFICIAL", industry: "ウォーターサーバー", area: "札幌市白石区",
     about: "アクアクララ北海道（株式会社アクアクララレモン北海道支店）は、札幌市・石狩市を中心に、ウォーターサーバーのレンタルとおいしいお水の宅配サービスを展開しています。" },
-  { id: "sportec", name: "プロショップ スポテック", logo: "images/sp8.png", url: "https://shop.sportec.jp/", kind: "company", tier: "", industry: "スポーツ用品店", area: "",
+  { id: "sportec", name: "プロショップ スポテック", logo: "images/sp8.png", url: "https://shop.sportec.jp/", kind: "company", tier: "OFFICIAL", industry: "スポーツ用品店", area: "",
     about: "アウトドア・レジャー用品やスポーツ用品を取り扱うショップです。オンラインショップ「SPORTEC.JP」も運営しています。" },
-  { id: "suzuki", name: "美園すずき整骨院", logo: "images/sp9.png", url: "", kind: "company", tier: "", industry: "整骨院", area: "札幌市",
+  { id: "suzuki", name: "美園すずき整骨院", logo: "images/sp9.png", url: "", kind: "company", tier: "OFFICIAL", industry: "整骨院", area: "札幌市",
     about: "スポーツ中のケガやその予防、交通事故によるケガやむちうちの治療を行っています。BASICサッカースクールと提携しているので、治療を受けるときは受付で「BASICサッカースクールに通っている」または「佐藤の紹介」と伝えてください。" },
-  { id: "misono", name: "みその こどもとおとな整骨院", logo: "images/sp10.jpg", url: "", kind: "company", tier: "", industry: "整骨院", area: "札幌市豊平区",
+  { id: "misono", name: "みその こどもとおとな整骨院", logo: "images/sp10.jpg", url: "", kind: "company", tier: "OFFICIAL", industry: "整骨院", area: "札幌市豊平区",
     about: "札幌市豊平区美園にある、球技に特化した整骨院です。スポーツのケガや障害に対応し、こどもからプロ選手まで、年代を問わずケガからの復帰をサポートしています。",
     sns: { instagram: "https://www.instagram.com/misono.kodomo.otona0101/" } },
-  { id: "taisei", name: "株式会社大聖", logo: "images/sp13.jpg", url: "", kind: "company", tier: "", industry: "建設関連", area: "札幌市",
+  { id: "taisei", name: "株式会社大聖", logo: "images/sp13.jpg", url: "", kind: "company", tier: "OFFICIAL", industry: "建設関連", area: "札幌市",
     about: "札幌市を拠点に建設関連の事業を手がけ、地域を支える企業として活動しています。",
     sns: { instagram: "https://www.instagram.com/taisei__08041001/" } },
-  { id: "housevalue", name: "ハウスバリュー株式会社", logo: "images/sp14.jpg", url: "https://housevalue.jp/", kind: "company", tier: "", industry: "不動産（お部屋探し）", area: "札幌市",
+  { id: "housevalue", name: "ハウスバリュー株式会社", logo: "images/sp14.jpg", url: "https://housevalue.jp/", kind: "company", tier: "OFFICIAL", industry: "不動産（お部屋探し）", area: "札幌市",
     about: "お部屋探しサービス「HOUSE VALUE（ハウスバリュー）」を運営する、北海道知事免許の不動産会社です。仲介手数料0円で、札幌市内全エリアの賃貸物件を紹介しています。24時間の無料相談にも対応しています。" },
   { id: "makita", name: "牧田 隆史 様", logo: "images/sp11.jpg", kind: "person" },
   { id: "kazukawa", name: "数川 直哉 様", logo: "images/sp12.jpg", kind: "person" }
@@ -136,11 +138,8 @@ const PARTNERS = [
 
 // パートナー区分（表示名と順番）
 const TIERS = [
-  { key: "MAIN", en: "MAIN PARTNER", jp: "メインパートナー" },
-  { key: "OFFICIAL", en: "OFFICIAL PARTNER", jp: "公式パートナー" },
-  { key: "SUPPORT", en: "SUPPORT PARTNER", jp: "サポートパートナー" },
-  { key: "COMMUNITY", en: "COMMUNITY PARTNER", jp: "地域協力企業・店舗" },
-  { key: "SUPPLIER", en: "OFFICIAL SUPPLIER", jp: "物品・サービス提供企業" },
+  { key: "MAIN", en: "MAIN SPONSOR", jp: "メインスポンサー" },
+  { key: "OFFICIAL", en: "OFFICIAL SPONSOR", jp: "オフィシャルスポンサー" },
   { key: "", en: "PARTNERS", jp: "パートナー企業・店舗" }
 ];
 
@@ -301,9 +300,9 @@ function partnerLogo(p, cls = "") {
 }
 
 // パートナー一覧（区分ごと。区分が未設定の企業はまとめて「PARTNERS」）
-function tiersHTML() {
+function tiersHTML(withPersons = true) {
   const groups = TIERS.map(t => ({ t, list: companies().filter(p => (p.tier || "") === t.key) })).filter(g => g.list.length);
-  const ps = persons();
+  const ps = withPersons ? persons() : [];
   return groups.map(g => `<div class="tier ${g.t.key}"><div class="tier-h"><span class="en">${g.t.en}</span><span class="jp">${g.t.jp}</span></div>
     <div class="plogos">${g.list.map(p => partnerLogo(p)).join("")}</div></div>`).join("")
     + (ps.length ? `<div class="tier person"><div class="tier-h"><span class="en">SUPPORTERS</span><span class="jp">個人サポーター</span></div>
@@ -393,7 +392,7 @@ const NAV = [
       <span class="brand-tx"><b>BASIC</b><small>SOCCER SCHOOL</small></span></a>
     <nav class="gnav" aria-label="メインメニュー"><ul>${navHTML}</ul></nav>
     <div class="gh-r">
-      ${main ? `<a class="gh-sp" href="partner.html?id=${main.id}"><small>MAIN PARTNER</small><img src="${esc(main.logo)}" alt="${esc(main.name)}"></a>` : ""}
+      ${main ? `<a class="gh-sp" href="partner.html?id=${main.id}"><small>MAIN SPONSOR</small><img src="${esc(main.logo)}" alt="${esc(main.name)}"></a>` : ""}
       <a class="gh-cta" href="trial.html"><span>無料体験に申し込む</span>${ARROW}</a>
       <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="ovl"><i></i><i></i><span>MENU</span></button>
     </div>
